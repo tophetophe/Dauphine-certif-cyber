@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning 2027 — Certificat Conformité numérique, données personnelles &amp; cybersécurité</title>
+<style>
+:root{
+  --navy:#122b4f; --navy2:#1d3d6e; --accent:#c8102e; --bg:#f4f6fa; --card:#ffffff;
+  --line:#dde4ef; --txt:#1c2740; --muted:#5b6b85; --ok:#0c7a43; --okbg:#e3f4ea;
+  --todo:#b26a00; --todobg:#fdf1dd; --new:#7027c3; --newbg:#f1e8fb; --ev:#4a5568; --evbg:#e8ecf3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--txt);line-height:1.5}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:28px 32px 20px}
+header h1{font-size:1.45rem;font-weight:600}
+header .sub{opacity:.85;font-size:.9rem;margin-top:4px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 14px;font-size:.85rem}
+.stat b{display:block;font-size:1.15rem}
+.bar{margin-top:14px;height:14px;border-radius:7px;overflow:hidden;display:flex;background:rgba(255,255,255,.15)}
+.bar span{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:.75rem}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:middle}
+nav{display:flex;flex-wrap:wrap;gap:0;background:var(--card);border-bottom:1px solid var(--line);padding:0 32px;position:sticky;top:0;z-index:5}
+.tab{padding:13px 20px;cursor:pointer;border:none;background:none;font-size:.95rem;color:var(--muted);border-bottom:3px solid transparent;font-weight:500}
+.tab.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.searchwrap{display:flex;align-items:center;margin-left:auto}
+.searchwrap input{border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:.85rem;width:200px;background:var(--bg)}
+main{max-width:1100px;margin:24px auto;padding:0 20px 60px}
+h2.session{font-size:1.15rem;margin:26px 0 6px;color:var(--navy)}
+h2.session small{color:var(--muted);font-weight:400}
+.day{font-size:.85rem;color:var(--muted);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.card .top{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.time{font-variant-numeric:tabular-nums;background:var(--navy);color:#fff;border-radius:6px;padding:2px 9px;font-size:.8rem;white-space:nowrap}
+.duree{color:var(--muted);font-size:.78rem;white-space:nowrap}
+.title{font-weight:600;font-size:.95rem;flex:1;min-width:220px}
+.badge{font-size:.68rem;border-radius:10px;padding:2px 9px;font-weight:600;white-space:nowrap}
+.b-ok{background:var(--okbg);color:var(--ok)} .b-todo{background:var(--todobg);color:var(--todo)}
+.b-new{background:var(--newbg);color:var(--new)} .b-ev{background:var(--evbg);color:var(--ev)}
+.mod{font-size:.78rem;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap}
+.meta{margin-top:7px;font-size:.85rem;color:var(--muted)}
+.meta b{color:var(--txt);font-weight:600}
+details{margin-top:9px}
+details summary{cursor:pointer;font-size:.82rem;color:var(--navy2);font-weight:600;user-select:none}
+details ul{margin:8px 0 4px 18px;font-size:.85rem}
+details li{margin-bottom:3px}
+.note{margin-top:8px;font-size:.8rem;background:#f2f5fb;border-left:3px solid var(--navy2);padding:7px 10px;border-radius:0 6px 6px 0;color:#31446b}
+.note.new{background:var(--newbg);border-left-color:var(--new);color:#4b2580}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.icard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.icard .iname{font-weight:700;font-size:1rem;color:var(--navy)}
+.icard .irole{font-size:.8rem;color:var(--muted);margin:2px 0 8px}
+.ihours{font-size:.8rem;margin-bottom:8px}
+.item{font-size:.82rem;padding:6px 0;border-top:1px dashed var(--line)}
+.item .when{color:var(--muted);font-size:.75rem}
+.msec{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.msec h3{color:var(--navy);font-size:1.02rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.msec .tot{font-size:.78rem;color:var(--muted);margin:2px 0 10px}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;font-size:.75rem;color:var(--muted)}
+@media(max-width:700px){header,nav{padding-left:16px;padding-right:16px} .searchwrap{width:100%;margin:8px 0} .searchwrap input{width:100%}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Certificat Conformité numérique, données personnelles &amp; cybersécurité</h1>
+  <div class="sub">Planning 2027 (V2, gap analysis) — Dauphine Executive Education · 4 sessions · Tour Europlaza · 57,75 h</div>
+  <div class="stats" id="stats"></div>
+  <div class="bar" id="bar"></div>
+  <div class="legend" id="legend"></div>
+</header>
+
+<nav>
+  <button class="tab active" data-tab="programme">Vue programme</button>
+  <button class="tab" data-tab="intervenants">Vue par intervenant</button>
+  <button class="tab" data-tab="modules">Vue par module</button>
+  <div class="searchwrap"><input id="q" type="search" placeholder="Rechercher (thème, intervenant, contenu…)"></div>
+</nav>
+
+<main id="view"></main>
+
+<footer>Planning V2 issu de la gap analysis de décembre 2026. Créneaux « Nouveau » : rééquilibrage IA/cyber demandé (IA ≈ 10,5 h). Les statuts reflètent la situation des intervenants à la MAJ de décembre 2026 ; à réactualiser au fil des confirmations.</footer>
+
+<script>
+"use strict";
+const D = [
+// ---------- SESSION 1 : 4-5/2/2027 ----------
+{id:1, s:1, j:"Jeudi", d:"4/2/2027", de:"9:00", a:"9:30", h:0.5, mod:"Ouverture", theme:"Ouverture", col:"#6b7a90",
+ t:"Ouverture du certificat : objectifs, méthode, modalités d'évaluation + présentation du cas pratique",
+ c:["Posture du certificat : le compliance officer, point de coordination direction/RSSI/DPO/superviseurs","Grille d'évaluation arbitrée et publiée (QCM de session, cas pratique écrit/oral, assiduité)","Présentation du cas pratique fil rouge et du dossier attendu en mars","Règles du jeu : confidentialité des RETEX (Chatham House), constitution des groupes d'ateliers"],
+ i:["Christophe Bardy","Xavier Leonetti"], st:"ok",
+ n:"Conforme au programme proposé. Annoncer la grille d'évaluation arbitrée dès l'ouverture."},
+{id:2, s:1, j:"Jeudi", d:"4/2/2027", de:"9:30", a:"10:30", h:1, mod:"Cyberespace, menaces et souveraineté numérique", theme:"Menaces", col:"#8b1e3f",
+ t:"Menaces 2027 et écosystème français : typologies d'attaques, ANSSI, CERT-FR, CSIRT régionaux",
+ c:["Typologies 2026-2027 : rançongiciels et double extorsion, compromission de chaîne d'approvisionnement, attaque de prestataires cloud, fraude au président assistée par IA","Données françaises 2026 : environ 185 revendications de fuite de données T1-T3, vague de l'été (santé, fichiers fiscaux, annuaires d'élus)","Qui fait quoi : ANSSI, CERT-FR, CSIRT régionaux, Cybermalveillance.fr — canaux mobilisables par le CO","Passage de témoins vers les obligations : pourquoi le législateur a durci (NIS 2, DORA, CRA)"],
+ i:["Xavier Leonetti"], st:"ok",
+ n:"AJUSTEMENT : ancrer la séquence sur les données françaises 2026, actualisables à J-1."},
+{id:3, s:1, j:"Jeudi", d:"4/2/2027", de:"10:30", a:"12:30", h:2, mod:"Cyberespace, menaces et souveraineté numérique", theme:"Souveraineté", col:"#8b1e3f",
+ t:"Souveraineté numérique : SecNumCloud 3.2, immunité extraterritoriale, dépendances fournisseurs. Ce que le CO doit challenger dans un contrat cloud",
+ c:["SecNumCloud 3.2 et l'immunité juridique : mécanisme, périmètre, limites","Cadre d'achat 2026 (décret 2026-272, cloud de confiance)","Dépendances en cascade : fournisseur, sous-traitants, re-sous-traitants — ce que le CO doit cartographier","Checklist contractuelle : localisation et accès aux données, clauses d'immunité, auditabilité, notification d'incident par le fournisseur, réversibilité, preuve en cas de contrôle","Atelier court : lecture guidée de 5 clauses d'un contrat cloud anonymisé (qualifié vs non qualifié)"],
+ i:["Xavier Leonetti"], st:"ok",
+ n:"AJUSTEMENT : intégrer SecNumCloud 3.2 et le cadre d'achat cloud 2026 ; conserver le questionnaire de lecture contractuelle."},
+{id:4, s:1, j:"Jeudi", d:"4/2/2027", de:"13:30", a:"15:30", h:2, mod:"Règlement européen sur l'IA", theme:"IA", col:"#7027c3",
+ t:"Atelier : conduire une analyse d'impact sur un système d'IA de tarification (calé sur le calendrier post-omnibus)",
+ c:["Qualification du système d'IA de tarification : haut risque, pratiques interdites à écarter","Calendrier post-omnibus (règlement (UE) 2026/1744) : obligations déjà applicables (interdictions, GPAI, transparence, littératie) vs obligations reportées (haut risque)","Documentation attendue : données d'entraînement, biais et performance, supervision humaine, journalisation","Articulation AIA (analyse d'impact IA) et AIPD (DPIA) : un document ou deux ?","Travail en groupes sur la grille d'analyse d'impact du cas fil rouge"],
+ i:["Arnaud Latil (à relancer)"], st:"todo",
+ n:"AJUSTEMENT (omnibus IA) : distinguer obligations applicables et reportées pour ne pas enseigner un calendrier périmé. Intervenant non verrouillé : priorité de relance."},
+{id:5, s:1, j:"Jeudi", d:"4/2/2027", de:"15:45", a:"17:45", h:2, mod:"Règlement européen sur l'IA", theme:"IA", col:"#7027c3",
+ t:"DPO ou AI Protection Officer : périmètres, rattachement, articulation avec le RSSI et la CNIL autorité AI Act",
+ c:["Périmètres respectifs (protection des données, gouvernance IA, sécurité SI), rattachements possibles, conflits d'intérêt","La CNIL, autorité de surveillance de l'AI Act depuis août 2026 : pouvoirs, sanctions jusqu'à 35 M€","Matrice RACI CO / DPO / AI officer / RSSI / juridique sur 8 situations types (déploiement IA, incident data, contrôle CNIL, notification multi-régimes, audit fournisseur, reporting conseil…)","Atelier : remplir la matrice pour le cas fil rouge"],
+ i:["Jacques Aoun (à solliciter)"], st:"todo",
+ n:"AJUSTEMENT : intégrer le rôle AI Act de la CNIL depuis août 2026. Intervenant non verrouillé."},
+{id:6, s:1, j:"Vendredi", d:"5/2/2027", de:"9:00", a:"10:00", h:1, mod:"DORA", theme:"DORA", col:"#0b6e4f",
+ t:"Périmètre et architecture : 21 catégories d'entités financières, les cinq piliers du règlement",
+ c:["Les 21 catégories d'entités financières, tests d'assujettissement, exclusions, groupes mixtes","Les cinq piliers : gouvernance SI, incidents, tests de résilience, tiers, gestion des risques","Quiz de qualification sur le cas fil rouge"],
+ i:["Marc-Antoine Le Dieu"], st:"ok", n:"Conforme au programme proposé."},
+{id:7, s:1, j:"Vendredi", d:"5/2/2027", de:"10:00", a:"11:00", h:1, mod:"DORA", theme:"DORA", col:"#0b6e4f",
+ t:"Les attentes du superviseur : bilan de la collecte 2026 des registres d'information, priorités de supervision ACPR, lacunes TLPT",
+ c:["Bilan de la collecte 2026 des registres d'information : observations types, écarts récurrents","Priorités de supervision publiées par l'ACPR (webinaire de janvier 2026) et cadence des contrôles","Lacunes récurrentes : registres incomplets, tests TLPT mal cadrés, absence de stratégie de sortie crédible","Préparer un contrôle : la conformité par la preuve, documents exigés en premier"],
+ i:["Intervenant ACPR (à identifier)"], st:"todo",
+ n:"AJUSTEMENT (DORA an 2) : baser la séquence sur le bilan réel de la collecte 2026. Autorité non verrouillée : plan B = ex-superviseur ou avocat ayant conduit des contrôles."},
+{id:8, s:1, j:"Vendredi", d:"5/2/2027", de:"11:00", a:"12:30", h:1.5, mod:"DORA", theme:"DORA", col:"#0b6e4f",
+ t:"Prestataires tiers de services TIC : cartographie des dépendances, clauses obligatoires, stratégie de sortie, registre d'information",
+ c:["Cartographie des dépendances critiques : méthode, profondeur, flux financiers","Clauses obligatoires et recommandées : notification, audit, localisation, sous-traitance, réversibilité","Stratégie de sortie : scénarios, prérequis contractuels, tests","Registre d'information (ITS 2024/2956) : contenu exigé, pièges de complétude, industrialisation de la mise à jour","Atelier : esquisser le registre des deux prestataires cloud du fil rouge"],
+ i:["Marc-Antoine Le Dieu"], st:"ok",
+ n:"Conforme (volet tiers bien couvert) ; co-animation praticienne à l'étude (Guzel Bodur ou Kerforne)."},
+{id:9, s:1, j:"Vendredi", d:"5/2/2027", de:"13:30", a:"16:00", h:2.5, mod:"Cyber Resilience Act", theme:"CRA", col:"#b26a00",
+ t:"Cyber Resilience Act : sécurité dès la conception, marquage CE, responsabilités fabricants, importateurs, distributeurs",
+ c:["Champ du CRA et articulation avec les autres régimes : qui fait quoi (fabricant, importateur, distributeur)","Déjà applicable : signalement des failles activement exploitées depuis le 11/09/2025, gestion des vulnérabilités","À venir 2027-2028 : exigences essentielles, marquage CE numérique, présomption de conformité via normes harmonisées","Conséquences pour l'acheteur : clauses, exigences fournisseurs, SBOM, lien avec le registre DORA","Mini-cas : qualification d'un produit acheté par l'entreprise fictive"],
+ i:["Justine Sinibaldi"], st:"ok",
+ n:"AJUSTEMENT (CRA) : distinguer applicable aujourd'hui et échéances 2027-2028 ; préparer le lien avec la séquence de notification."},
+{id:10, s:1, j:"Vendredi", d:"5/2/2027", de:"16:00", a:"17:30", h:1.5, mod:"Notification unifiée", theme:"Notification", col:"#c8102e",
+ t:"Trois délais pour un incident : construire une procédure unique de notification ACPR, ANSSI, CNIL et signalement CRA",
+ c:["Les horloges : NIS 2 (24 h / 72 h), DORA (4 h / 24 h, initial, intermédiaire, final), RGPD (72 h), CRA (24 h)","Qui notifier, quand, avec quel contenu, et qui décide","Une seule procédure : qualification de l'incident, maillage des responsables, gabarits, traçabilité des décisions, articulation avec la cellule de crise","Atelier : rédiger la matrice de qualification et le gabarit de notification du fil rouge","Pièges de responsabilité : délais manqués, notification incomplète, dirigeants impliqués"],
+ i:["Anne-Marie Pecoraro","Edouard Lemoalle"], st:"ok",
+ n:"Séquence clé du programme proposé, conservée. AJUSTEMENT : ajouter le canal CRA (actif depuis le 11/09/2025) et livrer la matrice des délais en support."},
+{id:11, s:1, j:"Vendredi", d:"5/2/2027", de:"17:45", a:"18:00", h:0.25, mod:"Évaluation", theme:"Évaluation", col:"#4a5568",
+ t:"QCM sur les 2 jours", c:["10 questions sur les contenus des deux jours"],
+ i:["Équipe pédagogique"], st:"ok", n:"CONFLIT RÉSOLU : consignes présentées le 4/2 en fin d'intervention (indisponibilité Leonetti le 5/2 PM)."},
+
+// ---------- SESSION 2 : 25-26/2/2027 ----------
+{id:12, s:2, j:"Jeudi", d:"25/2/2027", de:"9:00", a:"10:30", h:1.5, mod:"RGPD", theme:"RGPD", col:"#12518f",
+ t:"Priorités de contrôle de la CNIL, bilan des sanctions 2025-2026, doctrine IA consolidée",
+ c:["Priorités de contrôle et plan pluriannuel","Bilan des sanctions 2025-2026 : records, secteurs visés, tendances (IA, cookies, transferts)","Doctrine IA : référentiel systèmes d'IA, recommandations sur l'apprentissage et le déploiement responsable","La CNIL, autorité AI Act depuis août 2026 : gouvernance européenne, articulation sanctions RGPD/AI Act"],
+ i:["Intervenant CNIL (à identifier)"], st:"todo",
+ n:"AJUSTEMENT (scission demandée) : créneau CNIL dédié de 1 h 30, séparé de Diane Rambaldini (qui n'appartient pas à la CNIL)."},
+{id:13, s:2, j:"Jeudi", d:"25/2/2027", de:"10:30", a:"12:30", h:2, mod:"RGPD", theme:"RGPD", col:"#12518f",
+ t:"Socle RGPD recalibré + état de la réforme Digital Omnibus (notification des violations, définitions, données et modèles d'IA)",
+ c:["Checklist de vérification des acquis du master : principes, bases légales, responsables/sous-traitants, droits","Réforme RGPD du Digital Omnibus : état des négociations, projets sur la notification des violations, les définitions, le traitement des données par les modèles d'IA","Ce que le CO doit anticiper : clause de révision réglementaire, veille, impact sur les AIPD en cours"],
+ i:["Diane Rambaldini"], st:"ok",
+ n:"AJUSTEMENT (allègement demandé) : socle réduit de 3,5 à 2 h en s'appuyant sur le récapitulatif des contenus déjà vus dans le master."},
+{id:14, s:2, j:"Jeudi", d:"25/2/2027", de:"13:30", a:"15:30", h:2, mod:"RGPD", theme:"RGPD", col:"#12518f",
+ t:"Transferts internationaux : CCT, Data Privacy Framework et sa stabilité, analyse d'impact, Data Act en ouverture, cartographie flux / process métier",
+ c:["Clauses contractuelles types et leurs obligations opérationnelles","Data Privacy Framework : statut, stabilité juridique, plans de secours (CCT, clauses additionnelles)","Analyse d'impact du transfert : méthode attendue, documentation, pièges","Data Act en ouverture : accès et partage des données, commutation de fournisseur cloud, lien avec le registre DORA","Cartographie flux / process métier : relier les transferts aux processus, pas aux seules applications"],
+ i:["Diane Rambaldini"], st:"ok",
+ n:"AJUSTEMENT : créneau réduit de 3,5 à 2 h ; 1 h 30 libérée et réaffectée à l'IA (créneau suivant)."},
+{id:15, s:2, j:"Jeudi", d:"25/2/2027", de:"15:45", a:"17:15", h:1.5, mod:"Règlement européen sur l'IA", theme:"IA", col:"#7027c3", nouveau:true,
+ t:"Calendrier AI Act post-omnibus et feuille de route : échéances 2025-2028 remaniées, inventaire des systèmes, priorisation",
+ c:["Frise consolidée 2025-2028 après le Digital Omnibus (UE) 2026/1744 : applicable dès maintenant (interdictions, GPAI, transparence, littératie) vs reporté (haut risque)","Inventaire des systèmes d'IA : méthode, sources, qualification fournisseur/déployeur, glissements de rôle","Priorisation des cas d'usage et feuille de route de mise en conformité : quick wins, chantiers lourds, budget","Suivi : comité IA, indicateurs de conformité, revue avant mise en production","Atelier : inventaire sur le cas fil rouge"],
+ i:["Christelle Petit","Arnaud Latil"], st:"todo", nouveau:true,
+ n:"NOUVEAU (rééquilibrage IA/cyber) : le programme arrêté enseignait l'architecture du règlement sur un calendrier périmé depuis l'omnibus. Ce créneau rend le calendrier juste et outille l'inventaire."},
+{id:16, s:2, j:"Vendredi", d:"26/2/2027", de:"9:00", a:"10:30", h:1.5, mod:"Règlement européen sur l'IA", theme:"IA", col:"#7027c3",
+ t:"Architecture du règlement IA (calendrier post-omnibus) et gouvernance algorithmique",
+ c:["Classification par niveau de risque, pratiques interdites, systèmes à haut risque, obligations de transparence","Qui est quoi dans la chaîne : fournisseur, déployeur, importateur, distributeur — comment une entreprise change de rôle sans s'en apercevoir","Construire la gouvernance : comité, inventaire, procédure d'évaluation avant mise en production","Qualification d'un cas d'usage par les participants"],
+ i:["Christelle Petit"], st:"ok",
+ n:"AJUSTEMENT : structure conservée, calendrier recalé sur le post-omnibus ; prolongé par le créneau du 25/02 après-midi."},
+{id:17, s:2, j:"Vendredi", d:"26/2/2027", de:"10:30", a:"12:30", h:2, mod:"Règlement européen sur l'IA", theme:"IA", col:"#7027c3",
+ t:"Quand le RGPD et le règlement IA s'appliquent ensemble : bases légales du développement, recommandations CNIL",
+ c:["Application simultanée des deux règlements : qui commande","Bases légales du développement (entraînement, tests, déploiement), anonymisation, données synthétiques","Recommandations de la CNIL sur le développement de systèmes d'IA","Documenter la conformité croisée : AIPD + documentation AI Act, référentiel de preuves unique","Matrice de conformité croisée complétée en groupes sur le système de tarification du fil rouge"],
+ i:["Christelle Petit"], st:"ok", n:"Conforme au programme proposé."},
+{id:18, s:2, j:"Vendredi", d:"26/2/2027", de:"13:30", a:"15:00", h:1.5, mod:"NIS 2", theme:"NIS 2", col:"#1f6f8b",
+ t:"Périmètre et assujettissement : entités essentielles et importantes, état de la transposition (loi Résilience), référentiel ReCyF",
+ c:["Entités essentielles et importantes : critères de taille et de secteur, NIS 2 vs NIS 1","État de la transposition française : loi Résilience (adoption AN en nov. 2026, navette finale), périmètre retenu, sanctions, autorité de coordination","Flash décrets : actualisable jusqu'à J-1 selon la promulgation","Référentiel ReCyF de l'ANSSI : structure, articulation avec ISO 27001, usage comme preuve de conformité","Cas court d'assujettissement : qualifier l'entreprise fictive"],
+ i:["Marc-Antoine Le Dieu","ANSSI ou praticien NIS 2 (à verrouiller)"], st:"ok",
+ n:"AJUSTEMENT (loi Résilience) : rebaser la séquence sur le droit français avec un flash décrets. ANSSI non verrouillée : activer le praticien de repli (échéance interne dépassée)."},
+{id:19, s:2, j:"Vendredi", d:"26/2/2027", de:"15:15", a:"17:15", h:2, mod:"NIS 2", theme:"NIS 2", col:"#1f6f8b",
+ t:"Obligations opérationnelles : notification, gestion des risques, chaîne d'approvisionnement. Responsabilité des dirigeants",
+ c:["Gestion des risques : approbation par l'organe de direction, mesures de gestion","Notification d'incident (rappel du triptyque de S1), sécurité de la chaîne d'approvisionnement","Responsabilité des dirigeants : ce que le conseil doit approuver et tracer, et comment le CO l'organise (registre des décisions, formation des dirigeants, tableau de bord)","Sanctions et régime français issu de la loi Résilience","Atelier : le pack « conseil » du fil rouge (décisions à soumettre, pièces à joindre)"],
+ i:["Marc-Antoine Le Dieu","Emmanuel Jouffin ou Quentin Lancian (à solliciter)"], st:"ok",
+ n:"AJUSTEMENT : traiter la responsabilité des dirigeants au regard du régime français ; co-intervenant praticien à solliciter."},
+{id:20, s:2, j:"Vendredi", d:"26/2/2027", de:"17:45", a:"18:00", h:0.25, mod:"Évaluation", theme:"Évaluation", col:"#4a5568",
+ t:"QCM sur les 2 jours", c:["10 questions sur les contenus des deux jours"],
+ i:["Équipe pédagogique"], st:"ok", n:"Conforme."},
+
+// ---------- SESSION 3 : 11-12/3/2027 ----------
+{id:21, s:3, j:"Jeudi", d:"11/3/2027", de:"9:00", a:"12:30", h:3.5, mod:"RSSI, gouvernance et gestion de crise", theme:"Crise", col:"#a3176d",
+ t:"Anatomie d'une crise : les 72 premières heures, cellule de crise, rôles, communication, question de la rançon",
+ c:["Chronologie type J0 détection → J+3 rétablissement, sur un cas français 2026","La cellule de crise : composition, rôles, salle, secrétariat de crise","Place du CO : qualification juridique de l'incident, déclenchement des notifications, relations autorités, préservation des preuves","Communication interne et externe ; question de la rançon : cadre juridique, décision, traçabilité, assurance","Documents de crise : arbre de décisions, annuaire de crise, gabarits","Déroulé minute par minute sur le fil rouge (rançongiciel via le prestataire cloud)"],
+ i:["Benjamin Marechal"], st:"ok",
+ n:"AJUSTEMENT : ancrer le déroulé sur un cas français 2026 pour relier la séquence à l'actualité vécue."},
+{id:22, s:3, j:"Jeudi", d:"11/3/2027", de:"13:30", a:"15:30", h:2, mod:"RSSI, gouvernance et gestion de crise", theme:"Crise", col:"#a3176d",
+ t:"RETEX de crise réelle : ce qui s'est passé, ce qui a fonctionné, ce qui a manqué",
+ c:["Présentation d'un RETEX français récent : chronologie, points de rupture, décisions marquantes","Ce qui a fonctionné : préparation, registres à jour, cellule entraînée, prestataires sous contrat","Ce qui a manqué : qualification tardive, notifications désordonnées, preuves non préservées, communication non coordonnée","Débriefing structuré : fait / écart / action, transféré vers les livrables du fil rouge"],
+ i:["Benjamin Marechal"], st:"ok",
+ n:"AJUSTEMENT (piste interne) : réduit de 3,5 à 2 h ; 1 h 30 réaffectée au créneau conformité augmentée suivant."},
+{id:23, s:3, j:"Jeudi", d:"11/3/2027", de:"15:45", a:"17:15", h:1.5, mod:"RegTech et conformité augmentée", theme:"RegTech", col:"#4a7a1e",
+ nouveau:true,
+ t:"La conformité augmentée : IA générative au service du dispositif conformité, limites et gouvernance de l'usage interne",
+ c:["Usages à forte valeur : veille réglementaire automatisée, rédaction assistée (procédures, clauses, comptes rendus), registres et workflow d'approbation, « agentisation » du dispositif (collecte de preuve, qualification d'incident, préparation de reporting)","Limites et risques : hallucination sur les référentiels, confidentialité des données de travail, dépendance fournisseur, preuve de la conformité produite par IA","Gouvernance de l'IA interne : charte d'usage, inventaire des outils, qualification des cas d'usage sensibles, formation des équipes","Démonstration : une obligation (mise à jour du registre) traitée avec et sans assistance IA"],
+ i:["Christophe Bardy","Anthony Vandepeutte"], st:"ok", nouveau:true,
+ n:"NOUVEAU : le module RegTech restait centré sur la due diligence fournisseurs ; ce créneau couvre l'IA utilisée par la fonction conformité elle-même, attente forte des CO 2027."},
+{id:24, s:3, j:"Vendredi", d:"12/3/2027", de:"9:00", a:"12:30", h:3.5, mod:"RSSI, gouvernance et gestion de crise", theme:"Crise", col:"#a3176d",
+ t:"Le métier de RSSI, la PSSI après NIS 2, et le tableau de bord cyber du conseil d'administration (atelier de rédaction)",
+ c:["Le métier de RSSI : périmètre, rattachement, arbitrages budgétaires, indicateurs, ce qu'il attend de la fonction conformité (et réciproquement)","La PSSI et la charte informatique après NIS 2 et la loi Résilience","Le reporting au conseil (art. 20 NIS 2) : un tableau de bord qui protège juridiquement les dirigeants (formation, approbation des mesures, traçabilité des alertes, décisions documentées)","Atelier de rédaction : construire sur trame le tableau de bord du fil rouge (indicateurs, fréquence, format, minutes de conseil)","Jeux de rôle courts : le conseil interroge, le CO répond avec le tableau de bord"],
+ i:["Responsable CERT/CSIRT (à identifier)","RSSI d'entreprise (co-animation)"], st:"todo",
+ n:"Conforme au programme proposé (tableau de bord = attente clé). Intervenant non verrouillé : croiser CERT/CSIRT et RSSI d'entreprise."},
+{id:25, s:3, j:"Vendredi", d:"12/3/2027", de:"13:45", a:"17:15", h:3.5, mod:"RegTech et conformité augmentée", theme:"RegTech", col:"#4a7a1e",
+ t:"Due diligence cyber d'un fournisseur numérique : questionnaire, preuves à exiger, clauses, réversibilité (prolonge le registre DORA)",
+ c:["Questionnaire de due diligence : structure par domaine (sécurité, localisation, sous-traitance, incident, continuité, réversibilité), questions discriminantes vs décoratives","Preuves à exiger et à vérifier : certifications (ISO 27001, SecNumCloud), rapports d'audit, tests, attestations","Clauses contractuelles : notification, audit, réversibilité, responsabilité, prix de sortie","Lien CRA : signalement des failles fournisseurs (actif depuis le 11/09/2025), SBOM, exigences d'achat produits connectés","Lien avec la procédure de notification de S1 : le fournisseur notifie, l'entité qualifie, le CO notifie","Atelier : scorer les deux prestataires cloud du fil rouge et décider (accepter, remédier, refuser)"],
+ i:["Anthony Vandepeutte"], st:"ok",
+ n:"Conforme au programme proposé. AJUSTEMENT : faire le lien avec le signalement CRA et la procédure de notification."},
+{id:26, s:3, j:"Vendredi", d:"12/3/2027", de:"17:15", a:"17:30", h:0.25, mod:"Évaluation", theme:"Évaluation", col:"#4a5568",
+ t:"QCM sur les 2 jours", c:["10 questions sur les contenus des deux jours"],
+ i:["Équipe pédagogique"], st:"ok", n:"Consignes du rapport 2 à confirmer avec l'intervenant."},
+
+// ---------- SESSION 4 : 25-26/3/2027 ----------
+{id:27, s:4, j:"Jeudi", d:"25/3/2027", de:"9:00", a:"12:30", h:3.5, mod:"Hygiène numérique et fraude assistée par IA", theme:"Fraude IA", col:"#d1490f",
+ t:"Hygiène informatique et comportements : les règles qui tiennent encore, celles qui ne suffisent plus, exposition des dirigeants",
+ c:["L'hygiène qui reste efficace : gestion des accès, MFA, patchs, sauvegardes testées, séparation des environnements","Ce qui ne suffit plus : l'humain comme surface d'attaque, hameçonnage ciblé, compromission des canaux de communication","L'exposition des dirigeants sur les réseaux sociaux : cartographie de l'empreinte, ingénierie sociale préparée par IA","Sensibilisation : campagnes, indicateurs de comportement, rôle du CO dans le contrôle de l'hygiène","Démonstrations : manipulation d'un canal de confiance, « morphing » d'un profil dirigeant"],
+ i:["Alexandre Madrelle"], st:"ok", n:"Conforme au programme proposé."},
+{id:28, s:4, j:"Jeudi", d:"25/3/2027", de:"13:30", a:"17:30", h:4, mod:"Hygiène numérique et fraude assistée par IA", theme:"Fraude IA", col:"#d1490f",
+ t:"Fraude assistée par IA : clonage vocal, visioconférence truquée, usurpation en KYC. Cas réels 2026 des services d'enquête",
+ c:["Clonage vocal : fabrication, détection, limites de la détection technique","Visioconférence truquée : compromission des outils, scénarios de fraude au dirigeant, cas d'entreprise réels","Usurpation en KYC : fraude documentaire générée par IA, deepfake en vérification d'identité","Cas réels 2026 traités par les services d'enquête : typologie des pertes, circuits de blanchiment, suites judiciaires","Le rôle du CO : qualification, signalement (TRACFIN, plainte), coordination sécurité/juridique, relation assurance"],
+ i:["Alexandre Madrelle","Unité nationale cyber de la gendarmerie (à contacter)"], st:"todo",
+ n:"Séquence la mieux alignée sur l'actualité. AJUSTEMENT : s'assurer que les cas datent de 2026 ; second intervenant non verrouillé."},
+{id:29, s:4, j:"Vendredi", d:"26/3/2027", de:"9:00", a:"12:30", h:3.5, mod:"Hygiène numérique et fraude assistée par IA", theme:"Fraude IA", col:"#d1490f",
+ t:"La parade organisationnelle : pourquoi la double validation indépendante du canal fonctionne. Rédaction d'une procédure anti-fraude au président",
+ c:["Pourquoi la détection technique échoue (deepfakes convaincants, latence) et pourquoi la double validation indépendante du canal fonctionne","Architecture de la parade : matrice de validation par type de paiement/décision, seuils, circuits de secours, entraînement des assistants","Atelier : rédaction de la procédure anti-fraude au président — déclencheurs, gabarits d'escalade, liste de rappel, test périodique","Faire accepter la procédure : gouvernance du changement, adhésion de la direction générale, indicateurs de suivi","Lien NIS 2 / DORA : la procédure comme mesure de gestion du risque de fraude"],
+ i:["Teddy Ramanakasina","Cybermalveillance.fr (à contacter)"], st:"todo",
+ n:"Conforme au programme proposé. AJUSTEMENT : ajouter la gouvernance du changement ; second intervenant non verrouillé."},
+{id:30, s:4, j:"Vendredi", d:"26/3/2027", de:"14:00", a:"17:00", h:3, mod:"Évaluation", theme:"Évaluation", col:"#4a5568",
+ t:"Examen final : cas pratique fil rouge (écrit + oral), grille par compétences publiée depuis l'ouverture",
+ c:["Cas pratique sur le fil rouge, variantes par groupe : assujettissement, procédure de notification, gouvernance IA, tableau de bord conseil, procédure anti-fraude","Écrit individuel sur dossier puis soutenance orale devant jury","Grille de correction par compétences ; pondération harmonisée (arbitrage préalable requis)","Clôture : retour collectif sur le dispositif du fil rouge, synthèse des 4 sessions"],
+ i:["Christophe Bardy"], st:"ok",
+ n:"ÉCART NON RÉSOLU : harmoniser la pondération (planning vs note de cadrage du 03/10) et le nombre de modules avant l'ouverture du 04/02."}
+];
+
+const SESSIONS = {
+ 1:{t:"Session 1 — 4 et 5 février 2027", st:"Le corpus réglementaire numérique et la procédure unique"},
+ 2:{t:"Session 2 — 25 et 26 février 2027", st:"Données et IA : gouvernance, RGPD et NIS 2"},
+ 3:{t:"Session 3 — 11 et 12 mars 2027", st:"Crise, RSSI et conformité augmentée"},
+ 4:{t:"Session 4 — 25 et 26 mars 2027", st:"Fraude assistée par IA et synthèse"}
+};
+const ROLES = {
+ "Christophe Bardy":"Coordinateur du certificat — GRACES community",
+ "Xavier Leonetti":"Cour des comptes — confirmé (mail du 12/10)",
+ "Marc-Antoine Le Dieu":"Avocat — Le Dieu Avocats",
+ "Justine Sinibaldi":"Feral — à confirmer via Leonetti",
+ "Anne-Marie Pecoraro":"Fidal — co-rédactrice de Cyberdroit",
+ "Edouard Lemoalle":"Ebios / ISO 27001",
+ "Diane Rambaldini":"Avocate — confirmée",
+ "Christelle Petit":"Avocate / conseil en gouvernance IA",
+ "Benjamin Marechal":"Crisis management",
+ "Anthony Vandepeutte":"Due diligence numérique / RegTech",
+ "Alexandre Madrelle":"Cybersécurité comportementale",
+ "Teddy Ramanakasina":"Lutte contre la fraude",
+ "Équipe pédagogique":"Dauphine Executive Education",
+ "Arnaud Latil":"Analyse d'impact IA — co-intervenant possible du créneau post-omnibus",
+ "Arnaud Latil (à relancer)":"Atelier analyse d'impact IA — à verrouiller",
+ "Jacques Aoun (à solliciter)":"DPO / AI Protection Officer — à verrouiller",
+ "Intervenant ACPR (à identifier)":"Attentes du superviseur DORA — à verrouiller",
+ "Intervenant CNIL (à identifier)":"Priorités de contrôle — à verrouiller",
+ "ANSSI ou praticien NIS 2 (à verrouiller)":"ReCyF / loi Résilience — à verrouiller",
+ "Emmanuel Jouffin ou Quentin Lancian (à solliciter)":"NIS 2 opérationnel — à solliciter",
+ "Responsable CERT/CSIRT (à identifier)":"Métier de RSSI / tableau de bord — à verrouiller",
+ "RSSI d'entreprise (co-animation)":"Co-intervenant 12/03 matin — à verrouiller",
+ "Unité nationale cyber de la gendarmerie (à contacter)":"Fraude assistée par IA — à verrouiller",
+ "Cybermalveillance.fr (à contacter)":"Parade organisationnelle — à verrouiller"
+};
+
+let tab="programme", q="";
+
+const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const fmt = h => (Number.isInteger(h)?h:h.toFixed(2)).toString().replace(".",",");
+function filtered(){ 
+  if(!q) return D;
+  const s=q.toLowerCase();
+  return D.filter(x=>(x.t+" "+x.mod+" "+x.theme+" "+x.i.join(" ")+" "+x.c.join(" ")+" "+x.j+" "+x.d).toLowerCase().includes(s));
+}
+function stBadge(x){
+  if(x.st==="todo") return '<span class="badge b-todo">À verrouiller</span>';
+  if(x.nouveau) return '<span class="badge b-new">Nouveau</span>';
+  return '<span class="badge b-ok">Confirmé</span>';
+}
+function evBadge(x){
+  if(x.mod==="Évaluation" && x.h>=3) return '<span class="badge b-ev">Examen final</span>';
+  if(x.mod==="Évaluation") return '<span class="badge b-ev">QCM</span>';
+  return "";
+}
+function note(x){ return x.n ? '<div class="note'+(x.nouveau?" new":"")+'"><b>'+(x.nouveau?"Créneau nouveau — ":"")+'Gap analysis :</b> '+esc(x.n)+'</div>' : ""; }
+function content(x){ return x.c && x.c.length ? '<details><summary>Contenu détaillé</summary><ul>'+x.c.map(b=>"<li>"+esc(b)+"</li>").join("")+'</ul></details>' : ""; }
+
+function stats(){
+  const total = D.reduce((a,x)=>a+x.h,0);
+  const nb = D.filter(x=>x.mod!=="Évaluation").length;
+  const todo = D.filter(x=>x.st==="todo").length;
+  const inter = new Set(); D.forEach(x=>x.i.forEach(n=>inter.add(n)));
+  const box=document.getElementById("stats");
+  box.innerHTML =
+    '<div class="stat"><b>'+fmt(total)+' h</b>volume total</div>'+
+    '<div class="stat"><b>4</b>sessions (4/2 → 26/3/2027)</div>'+
+    '<div class="stat"><b>'+nb+'</b>créneaux de cours et ateliers</div>'+
+    '<div class="stat"><b>'+inter.size+'</b>intervenants identifiés</div>'+
+    '<div class="stat"><b>'+todo+'</b>créneaux à verrouiller</div>';
+  // barre thématique
+  const themes={}; D.forEach(x=>{themes[x.theme]=(themes[x.theme]||0)+x.h});
+  const bar=document.getElementById("bar"), leg=document.getElementById("legend");
+  bar.innerHTML=Object.entries(themes).map(([t,h])=>{const c=(D.find(x=>x.theme===t)||{}).col||"#888";return '<span style="width:'+(h/total*100)+'%;background:'+c+'"></span>'}).join("");
+  leg.innerHTML=Object.entries(themes).map(([t,h])=>{const c=(D.find(x=>x.theme===t)||{}).col||"#888";return '<span><i style="background:'+c+'"></i>'+t+' ('+fmt(h)+' h)</span>'}).join("");
+}
+
+function vueProgramme(){
+  const data=filtered();
+  if(!data.length) return '<div class="empty">Aucun créneau ne correspond à la recherche.</div>';
+  let out="", lastS=null, lastDay=null;
+  data.forEach(x=>{
+    if(x.s!==lastS){ out+='<h2 class="session">'+SESSIONS[x.s].t+' <small>— '+SESSIONS[x.s].st+'</small></h2>'; lastS=x.s; lastDay=null; }
+    if(x.j!==lastDay){ out+='<div class="day">'+x.j+' '+x.d+'</div>'; lastDay=x.j; }
+    out+='<div class="card"><div class="top">'+
+      '<span class="time">'+x.de+' – '+x.a+'</span>'+
+      '<span class="duree">'+fmt(x.h)+' h</span>'+
+      '<span class="mod" style="background:'+(x.col||"#888")+'1a;color:'+(x.col||"#888")+'">'+esc(x.mod)+'</span>'+
+      '<span class="title">'+esc(x.t)+'</span>'+
+      stBadge(x)+' '+evBadge(x)+
+      '</div><div class="meta"><b>Intervenant(s) :</b> '+x.i.map(esc).join(" · ")+'</div>'+
+      content(x)+note(x)+'</div>';
+  });
+  return out;
+}
+
+function vueIntervenants(){
+  const data=filtered();
+  if(!data.length) return '<div class="empty">Aucun créneau ne correspond à la recherche.</div>';
+  const map={};
+  data.forEach(x=>x.i.forEach(n=>{ (map[n]=map[n]||[]).push(x); }));
+  const names=Object.keys(map).sort((a,b)=>(map[a][0].st==="todo"?1:0)-(map[b][0].st==="todo"?1:0)||a.localeCompare(b,"fr"));
+  return '<div class="grid">'+names.map(n=>{
+    const list=map[n];
+    const tot=list.reduce((a,x)=>a+x.h,0)/ (list[0].i.length||1);
+    const todo=list.some(x=>x.st==="todo");
+    return '<div class="icard"><div class="iname">'+esc(n)+'</div>'+
+      '<div class="irole">'+esc(ROLES[n]||"")+'</div>'+
+      '<div class="ihours">'+fmt(list.reduce((a,x)=>a+x.h/(x.i.length||1),0))+' h · '+list.length+' créneau'+(list.length>1?"x":"")+' '+
+      (todo?'<span class="badge b-todo">À verrouiller</span>':'<span class="badge b-ok">Confirmé</span>')+'</div>'+
+      list.map(x=>'<div class="item"><span class="when">S'+x.s+' · '+x.j+' '+x.d+' · '+x.de+'–'+x.a+'</span><br>'+esc(x.t)+'</div>').join("")+
+      '</div>';
+  }).join("")+'</div>';
+}
+
+function vueModules(){
+  const data=filtered();
+  if(!data.length) return '<div class="empty">Aucun créneau ne correspond à la recherche.</div>';
+  const order=[], map={};
+  data.forEach(x=>{ (map[x.mod]=map[x.mod]||[]).push(x); if(!order.includes(x.mod)) order.push(x.mod); });
+  return order.map(m=>{
+    const list=map[m];
+    const tot=list.reduce((a,x)=>a+x.h,0);
+    const col=(list.find(x=>x.col)||{}).col||"#888";
+    const themes=[...new Set(list.map(x=>x.theme))].join(", ");
+    return '<div class="msec"><h3><span class="mod" style="background:'+col+'1a;color:'+col+'">'+esc(m)+'</span> '+fmt(tot)+' h</h3>'+
+      '<div class="tot">'+list.length+' créneau'+(list.length>1?"x":"")+' · thématique : '+esc(themes)+'</div>'+
+      list.map(x=>'<div class="card"><div class="top">'+
+        '<span class="time">S'+x.s+' · '+x.de+'–'+x.a+'</span>'+
+        '<span class="duree">'+x.j+' '+x.d+' · '+fmt(x.h)+' h</span>'+
+        '<span class="title">'+esc(x.t)+'</span>'+
+        stBadge(x)+' '+evBadge(x)+
+        '</div><div class="meta"><b>Intervenant(s) :</b> '+x.i.map(esc).join(" · ")+'</div>'+
+        content(x)+note(x)+'</div>').join("")+
+      '</div>';
+  }).join("");
+}
+
+function render(){
+  document.getElementById("view").innerHTML = tab==="programme"?vueProgramme():tab==="intervenants"?vueIntervenants():vueModules();
+}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); tab=b.dataset.tab; render();
+}));
+document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim();render();});
+stats(); render();
+</script>
+</body>
+</html>

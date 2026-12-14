@@ -73,7 +73,7 @@ const SYLL_FULL = {
  },
  "02-xavier-leonetti.docx": {
   "cartouche": [
-   "INTITULÉ DU MODULE : Cyberespace, menaces et souveraineté numérique (ouverture du certificat)",
+   "INTITULÉ DU MODULE : Cyberespace, menaces et souveraineté numérique",
    "INTERVENANT(S) : Xavier Leonetti, Cour des comptes"
   ],
   "sections": [
@@ -87,16 +87,13 @@ const SYLL_FULL = {
    {
     "h": "Durée du cours :",
     "paras": [
-     "3 h 30 — jeudi 4 février 2027 : 9h00-9h30 (co-ouverture), 9h30-10h30 (menaces), 10h30-12h30 (souveraineté numérique)."
+     "3 h — jeudi 4 février 2027 : 9h30-10h30 (menaces 2027 et écosystème français), 10h30-12h30 (souveraineté numérique et contrats cloud)."
     ]
    },
    {
     "h": "Contenu (programme le plus détaillé possible par jour d’intervention et non pas la copie du site) :",
     "paras": [
-     "**Jeudi 4 février 2027 (9h00-9h30) — Co-ouverture :**",
-     "• Objectifs et architecture des 4 sessions, méthode, modalités d’évaluation, présentation du cas pratique fil rouge",
-     "• Annonce orale de la grille d’évaluation arbitrée dès l’ouverture du certificat",
-     "**Jeudi 4 février 2027 (9h30-10h30) — Menaces 2027 et écosystème français :**",
+     "**Jeudi 4 février 2027 (9h30-10h30) — Menaces 2027 et écosystème français :",
      "• Typologies d’attaques 2026-2027 : rançongiciels et double extorsion, compromission de chaîne d’approvisionnement, attaques de prestataires cloud, fraude au président assistée par IA",
      "• Données françaises 2026 : environ 185 revendications de fuite de données sur T1-T3 2026, vague de l’été (données de santé, fichiers fiscaux, annuaires d’élus)",
      "• Données françaises 2026 actualisables à J-1 : rafraîchir les chiffres la veille de la session",

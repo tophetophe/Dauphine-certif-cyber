@@ -10,6 +10,7 @@ h1,h2,h3,h4{font-family:var(--font-head);letter-spacing:.01em}
 header{background:var(--dauphine);color:#fff;padding:22px 32px}
 .brandrow{display:flex;align-items:center;gap:18px}
 .logo{height:48px;background:#fff;padding:5px 12px;border-radius:2px;flex:none}
+.logo.logo-sq{height:56px;width:56px;background:transparent;padding:0;border-radius:0}
 header h1{font-size:1.3rem;font-weight:700}
 header .sub{opacity:.9;font-size:.85rem;margin-top:4px}
 nav{display:flex;flex-wrap:wrap;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(11,15,30,.07);padding:0 32px;position:sticky;top:0;z-index:5}

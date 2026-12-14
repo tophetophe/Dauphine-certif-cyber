@@ -57,12 +57,6 @@ details summary{cursor:pointer;font-size:.82rem;color:var(--dauphine);font-weigh
 details ul{margin:8px 0 4px 18px;font-size:.85rem}
 details li{margin-bottom:3px}
 .intsel{font-size:.78rem;border:1px solid var(--line);border-radius:4px;padding:3px 6px;background:#fff;font-family:var(--font-body);color:var(--txt);max-width:44%;cursor:pointer}
-.adeq-tres{background:#e3f3e7;color:#1d6b2f;border:1px solid #bfe3c8}
-.adeq-ok{background:var(--dauphine-tint);color:var(--dauphine-dark);border:1px solid var(--dauphine-tint)}
-.adeq-ch{background:#fbe9e7;color:#a3271e;border:1px solid #f3c4bd}
-.adeqline{margin:2px 0 6px}
-.adeqwhy{font-size:.76rem;color:var(--muted);margin:0 0 8px}
-.adeqsum{font-size:.85rem;color:var(--muted);margin:0 0 12px}
 .b-sylmod{background:#fdf3e0;color:#8a5a00;border:1px solid #ecd9ae}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
 .icard{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;box-shadow:0 1px 2px rgba(11,15,30,.05)}
@@ -334,35 +328,6 @@ const ROLES = {
  "Cybermalveillance.fr (à contacter)":"Parade organisationnelle — à verrouiller"
 };
 
-// adéquation profil intervenant / contenu de sa session (analyse déc. 2026)
-// niveaux : tres = très approprié, ok = OK, ch = à challenger
-const ADEQ={
- "Alexandre Madrelle":{n:"tres", w:"Profil cybersécurité comportementale, hygiène numérique et fraude IA (deepfakes) : adéquation exacte avec les deux créneaux du 25/3 (hygiène puis fraude assistée par IA)."},
- "Anne-Marie Pecoraro":{n:"tres", w:"Avocate, co-rédactrice de Cyberdroit (Fidal) : les délais de notification multi-régimes et la responsabilité des dirigeants sont son cœur de métier."},
- "ANSSI ou praticien NIS 2 (à verrouiller)":{n:"tres", w:"Le profil ANSSI/ReCyF est la source même du contenu du 26/2 (assujettissement, loi Résilience, référentiel ReCyF)."},
- "Anthony Vandepeutte":{n:"tres", w:"Due diligence cyber fournisseurs et RegTech : créneau du 12/3 en adéquation exacte ; conformité augmentée du 11/3 en co-animation avec C. Bardy."},
- "Arnaud Latil":{n:"ok", w:"Pressenti pour l'atelier d'analyse d'impact IA ; le créneau du 25/2 15h45 (calendrier post-omnibus, inventaire) n'est que sa zone de co-animation avec C. Petit."},
- "Arnaud Latil (à relancer)":{n:"tres", w:"L'atelier d'analyse d'impact IA du 4/2 13h30-15h30 correspond exactement à son profil pressenti."},
- "Benjamin Marechal":{n:"tres", w:"Spécialiste de l'anatomie de crise (72 premières heures) et des RETEX : adéquation exacte avec les deux créneaux du 11/3."},
- "Christelle Petit":{n:"tres", w:"Gouvernance de l'IA, AI Act et RGPD × IA : les trois créneaux des 25 et 26/2 sont exactement son périmètre."},
- "Christophe Bardy":{n:"tres", w:"Coordinateur du certificat (ouverture, examen final) et profil RegTech / conformité augmentée pour le créneau du 11/3 15h45."},
- "Cybermalveillance.fr (à contacter)":{n:"ok", w:"Dispositif national d'assistance aux victimes : apport complémentaire (assistance, veille) sur la parade anti-fraude du 26/3, co-animée par T. Ramanakasina."},
- "Diane Rambaldini":{n:"tres", w:"RGPD, transferts internationaux et Data Act : adéquation exacte avec les deux créneaux du 25/2."},
- "Edouard Lemoalle":{n:"tres", w:"Ebios Risk Manager et ISO 27001 : couvre le volet gestion des risques de la procédure unique de notification du 5/2 (co-intervention avec A.-M. Pecoraro)."},
- "Emmanuel Jouffin ou Quentin Lancian (à solliciter)":{n:"tres", w:"Praticien NIS 2 : obligations opérationnelles et responsabilité des dirigeants (26/2 15h15) relèvent exactement de son expérience."},
- "Équipe pédagogique":{n:"tres", w:"Les QCM de session relèvent naturellement de l'équipe pédagogique."},
- "Intervenant ACPR (à identifier)":{n:"tres", w:"Le superviseur lui-même (registres d'information, priorités de supervision, TLPT) est le profil idéal pour le créneau du 5/2 10h00."},
- "Intervenant CNIL (à identifier)":{n:"tres", w:"Priorités de contrôle, bilan des sanctions, doctrine IA et CNIL autorité AI Act : profil idéal pour le créneau du 25/2 9h00."},
- "Jacques Aoun (à solliciter)":{n:"tres", w:"DPO / AI Protection Officer : le bloc du 4/2 15h45 (DPO vs AI Officer, articulation RSSI/CNIL) est exactement son sujet."},
- "Justine Sinibaldi":{n:"tres", w:"Droit des produits numériques et cybersécurité réglementaire : le CRA du 5/2 après-midi est son domaine."},
- "Marc-Antoine Le Dieu":{n:"tres", w:"Avocat en régulation prudentielle (ACPR/AMF) et cybersécurité réglementaire : DORA (5/2) et NIS 2 (26/2) sont son cœur de métier."},
- "Responsable CERT/CSIRT (à identifier)":{n:"ch", w:"Le créneau du 12/3 matin porte sur le métier de RSSI, la PSSI et le tableau de bord conseil : couvert seulement par la co-animation RSSI d'entreprise ; le profil CERT/CSIRT (réponse à incident) reste en périphérie du contenu."},
- "RSSI d'entreprise (co-animation)":{n:"tres", w:"Métier de RSSI, PSSI après NIS 2 et reporting au conseil : adéquation exacte avec le créneau du 12/3 9h00."},
- "Teddy Ramanakasina":{n:"tres", w:"Parade organisationnelle anti-fraude (double validation indépendante du canal) : adéquation exacte avec le 26/3 matin."},
- "Unité nationale cyber de la gendarmerie (à contacter)":{n:"tres", w:"Enquêteur de l'UNCCG : les cas réels 2026 de fraude assistée par IA (25/3 après-midi) relèvent de son domaine d'enquête."},
- "Xavier Leonetti":{n:"tres", w:"Magistrat à la Cour des comptes, spécialiste SI, cybersécurité et souveraineté numérique : menaces 2027 et souveraineté cloud (4/2) dans son périmètre ; ouverture en co-animation."}
-};
-
 const SYLL=[
  {f:"02-xavier-leonetti.docx",mod:"Cyberespace, menaces et souveraineté numérique",int:"Xavier Leonetti (Cour des comptes)",cr:"4/2 : menaces 9h30-10h30, souveraineté cloud 10h30-12h30",st:"ok"},
  {f:"03-marc-antoine-le-dieu.docx",mod:"DORA + NIS 2",int:"Marc-Antoine Le Dieu (avocat)",cr:"DORA 5/2 (9h00, 10h00, 11h00) · NIS 2 26/2 (13h30, 15h15)",st:"ok"},
@@ -422,12 +387,6 @@ function filtered(){
   if(!q) return D;
   const s=q.toLowerCase();
   return D.filter(x=>(x.t+" "+x.mod+" "+x.theme+" "+x.i.join(" ")+" "+x.c.join(" ")+" "+x.j+" "+x.d).toLowerCase().includes(s));
-}
-function adeqOf(n){ return ADEQ[n] || {n:"ok", w:"Profil non évalué pour cet intervenant."}; }
-function adeqBadge(n){
-  const a=adeqOf(n);
-  const lbl=a.n==="tres"?"Très approprié":(a.n==="ch"?"À challenger":"OK");
-  return '<span class="badge adeq-'+(a.n==="tres"?"tres":(a.n==="ch"?"ch":"ok"))+'" title="'+esc(a.w)+'">Adéquation : '+lbl+'</span>';
 }
 function stBadge(x){
   const sel='<select class="stsel '+(x.st==="todo"?"st-todo":"st-ok")+'" data-id="'+x.id+'" title="Modifier le statut du créneau">'+
@@ -517,9 +476,7 @@ function vueIntervenants(){
     '<option value="ok"'+(intFilter==="ok"?" selected":"")+'>Confirmé</option>'+
     '<option value="todo"'+(intFilter==="todo"?" selected":"")+'>À verrouiller</option>'+
     '</select></div>';
-  const cnt={tres:0,ok:0,ch:0}; names.forEach(n=>{ const a=adeqOf(n); cnt[a.n==="tres"?"tres":(a.n==="ch"?"ch":"ok")]++; });
-  const sum='<div class="adeqsum"><b>Adéquation profil / contenu de la session :</b> '+cnt.tres+' très approprié · '+cnt.ok+' OK · '+cnt.ch+' à challenger</div>';
-  return fsel+sum+'<div class="grid">'+names.map(n=>{
+  return fsel+'<div class="grid">'+names.map(n=>{
     const list=map[n];
     const tot=list.reduce((a,x)=>a+x.h,0)/ (list[0].i.length||1);
     const todo=list.some(x=>x.st==="todo");
@@ -528,8 +485,6 @@ function vueIntervenants(){
     const dates=[...new Set(list.map(x=>x.j+" "+x.d))].join(" · ");
     return '<div class="icard"><div class="iname">'+esc(n)+'</div>'+
       '<div class="irole">'+esc(ROLES[n]||"")+'</div>'+
-      '<div class="adeqline">'+adeqBadge(n)+'</div>'+
-      '<div class="adeqwhy">'+esc(adeqOf(n).w)+'</div>'+
       '<div class="ihours">'+fmt(list.reduce((a,x)=>a+x.h/(x.i.length||1),0))+' h · '+list.length+' créneau'+(list.length>1?"x":"")+' '+
       (todo?'<span class="badge b-todo">À verrouiller</span>':'<span class="badge b-ok">Confirmé</span>')+'</div>'+
       '<div class="ihours"><b>Dates d’intervention :</b> '+esc(dates)+'</div>'+

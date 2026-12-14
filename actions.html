@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Actions restant à faire — Certificat Conformité numérique, données personnelles &amp; cybersécurité | Université Paris Dauphine – PSL</title>
+<style>
+:root{
+  --dauphine:#1D428A; --dauphine-dark:#152F61; --dauphine-tint:#E8EEF9; --ink:#0B0F1E; --bg:#F4F5F7; --card:#ffffff;
+  --font-head:"Gotham Narrow","Archivo Narrow","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --font-body:"Gotham","Montserrat","Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+  --line:#E2E5EB; --txt:#1A2030; --muted:#5B6470; --ok:#0c7a43; --okbg:#e3f4ea;
+  --todo:#b26a00; --todobg:#fdf1dd; --ev:#4a5568; --evbg:#e8ecf3; --danger:#B3261E; --dangerbg:#fbe7e5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-body);background:var(--bg);color:var(--txt);line-height:1.5}
+h1,h2,h3,h4{font-family:var(--font-head);letter-spacing:.01em}
+header{background:var(--dauphine);color:#fff;padding:26px 32px 20px}
+.brandrow{display:flex;align-items:center;gap:18px}
+.logo{height:54px;background:#fff;padding:6px 14px;border-radius:2px;flex:none}
+header h1{font-size:1.5rem;font-weight:700}
+header .sub{opacity:.9;font-size:.9rem;margin-top:4px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:4px;padding:8px 14px;font-size:.85rem}
+.stat b{display:block;font-size:1.15rem}
+nav{display:flex;flex-wrap:wrap;gap:0;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(11,15,30,.07);padding:0 32px;position:sticky;top:0;z-index:5}
+.tab{padding:13px 20px;cursor:pointer;border:none;background:none;font-family:var(--font-head);font-size:1.05rem;letter-spacing:.02em;color:var(--muted);border-bottom:3px solid transparent;font-weight:600;text-decoration:none}
+.tab:hover{color:var(--dauphine)}
+.tab.active{color:var(--dauphine);border-bottom-color:var(--dauphine);font-weight:700}
+main{max-width:1100px;margin:24px auto;padding:0 20px 60px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.ctl{border:1px solid var(--line);border-radius:4px;padding:7px 10px;font-size:.85rem;background:#fff;font-family:var(--font-body);color:var(--txt)}
+.ctl:focus{outline:2px solid var(--dauphine-tint);border-color:var(--dauphine)}
+.searchwrap input{width:230px}
+.spacer{flex:1}
+.btn{border:1px solid var(--dauphine);background:var(--dauphine);color:#fff;border-radius:4px;padding:8px 14px;font-size:.85rem;font-weight:600;cursor:pointer;font-family:var(--font-body)}
+.btn:hover{background:var(--dauphine-dark);border-color:var(--dauphine-dark)}
+.btn.ghost{background:#fff;color:var(--dauphine)}
+.btn.ghost:hover{background:var(--dauphine-tint)}
+.btn.danger{border-color:var(--danger);background:#fff;color:var(--danger)}
+.btn.danger:hover{background:var(--dangerbg)}
+.btn.small{padding:4px 10px;font-size:.78rem}
+.tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 1px 2px rgba(11,15,30,.05)}
+table.actions{width:100%;border-collapse:collapse;min-width:760px}
+.actions th{font-family:var(--font-head);text-align:left;font-size:.78rem;letter-spacing:.04em;color:var(--dauphine);background:var(--dauphine-tint);padding:10px 12px;border-bottom:1px solid var(--line);text-transform:uppercase}
+.actions td{padding:10px 12px;border-bottom:1px solid var(--line);font-size:.88rem;vertical-align:top}
+.actions tr:last-child td{border-bottom:none}
+.actions tr.done td{opacity:.55}
+.atitre{font-weight:600}
+.adesc{font-size:.8rem;color:var(--muted);margin-top:2px}
+.badge{font-size:.68rem;border-radius:10px;padding:2px 9px;font-weight:600;white-space:nowrap;display:inline-block}
+.st-afaire{background:var(--evbg);color:var(--ev)} .st-encours{background:var(--dauphine-tint);color:var(--dauphine-dark)} .st-terminee{background:var(--okbg);color:var(--ok)}
+.b-haute{background:var(--dangerbg);color:var(--danger)} .b-moyenne{background:var(--todobg);color:var(--todo)} .b-basse{background:var(--evbg);color:var(--ev)}
+.b-retard{background:var(--dangerbg);color:var(--danger)}
+.datecell{white-space:nowrap;font-variant-numeric:tabular-nums}
+.datecell .jx{display:block;font-size:.72rem;color:var(--muted);font-weight:400}
+.datecell.retard,.datecell.retard .jx{color:var(--danger);font-weight:700}
+.rowbtns{display:flex;gap:6px;flex-wrap:wrap;white-space:nowrap}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.hint{font-size:.78rem;color:var(--muted);margin-top:10px}
+.overlay{position:fixed;inset:0;background:rgba(11,15,30,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+.overlay.open{display:flex}
+.modal{background:#fff;border-radius:8px;padding:22px 24px;width:min(560px,94vw);max-height:90vh;overflow:auto;box-shadow:0 10px 30px rgba(11,15,30,.25)}
+.modal h2{color:var(--dauphine);font-size:1.25rem;font-weight:700;margin-bottom:14px}
+.frow{margin-bottom:12px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal label{display:block;font-size:.8rem;font-weight:600;color:var(--muted);margin-bottom:4px}
+.modal input,.modal select,.modal textarea{width:100%;border:1px solid var(--line);border-radius:4px;padding:8px 10px;font-size:.9rem;font-family:var(--font-body);background:#fff;color:var(--txt)}
+.modal textarea{min-height:84px;resize:vertical}
+.modal input:focus,.modal select:focus,.modal textarea:focus{outline:2px solid var(--dauphine-tint);border-color:var(--dauphine)}
+.mbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--dauphine);color:#fff;padding:10px 18px;border-radius:6px;font-size:.85rem;display:none;z-index:30;box-shadow:0 6px 18px rgba(11,15,30,.3)}
+.toast.show{display:block}
+footer{max-width:1100px;margin:0 auto;padding:14px 20px 40px;font-size:.75rem;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:700px){header,nav{padding-left:16px;padding-right:16px} .fgrid{grid-template-columns:1fr} .searchwrap input{width:100%}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brandrow">
+    <img class="logo" src="logo-dauphine.png" alt="Université Paris Dauphine – PSL">
+    <div>
+      <h1>Actions restant à faire</h1>
+      <div class="sub">Université Paris Dauphine – PSL · Dauphine Executive Education — Certificat Conformité numérique, données personnelles &amp; cybersécurité · promotion 2027</div>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<nav>
+  <a class="tab" href="planning-2027.html">Planning 2027</a>
+  <span class="tab active">Actions à faire</span>
+</nav>
+
+<main>
+  <div class="toolbar">
+    <div class="searchwrap"><input class="ctl" id="q" type="search" placeholder="Rechercher une action, un responsable…"></div>
+    <select class="ctl" id="fStatut">
+      <option value="">Tous les statuts</option>
+      <option value="a-faire">À faire</option>
+      <option value="en-cours">En cours</option>
+      <option value="terminee">Terminée</option>
+    </select>
+    <select class="ctl" id="fResp"><option value="">Tous les responsables</option></select>
+    <select class="ctl" id="fTri">
+      <option value="date">Tri : date butoir</option>
+      <option value="prio">Tri : priorité</option>
+      <option value="resp">Tri : responsable</option>
+      <option value="statut">Tri : statut</option>
+      <option value="titre">Tri : intitulé</option>
+    </select>
+    <span class="spacer"></span>
+    <button class="btn ghost small" id="btnExport" type="button">Exporter JSON</button>
+    <button class="btn ghost small" id="btnImport" type="button">Importer JSON</button>
+    <input type="file" id="fileImport" accept="application/json" style="display:none">
+    <button class="btn danger small" id="btnReset" type="button">Réinitialiser</button>
+    <button class="btn" id="btnNew" type="button">Nouvelle action</button>
+  </div>
+
+  <div class="tablewrap">
+    <table class="actions">
+      <thead>
+        <tr>
+          <th>Statut</th><th>Action</th><th>Responsable</th><th>Date butoir</th><th>Priorité</th><th>Opérations</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="empty" id="empty" style="display:none">Aucune action ne correspond aux filtres.</div>
+  </div>
+
+  <p class="hint">Les actions sont enregistrées localement dans le navigateur (localStorage) ; aucun serveur n'est sollicité. « En retard » signale une date butoir dépassée pour une action non terminée.</p>
+</main>
+
+<footer>Université Paris Dauphine – PSL · Dauphine Executive Education — Suivi des actions de la promotion 2027 du certificat.</footer>
+
+<div class="overlay" id="overlay">
+  <form class="modal" id="form">
+    <h2 id="modalTitle">Nouvelle action</h2>
+    <input type="hidden" id="fId">
+    <div class="frow">
+      <label for="fTitre">Intitulé de l'action *</label>
+      <input id="fTitre" type="text" required maxlength="200" placeholder="Ex. : Faire valider le syllabus par l'intervenant">
+    </div>
+    <div class="frow">
+      <label for="fDesc">Description</label>
+      <textarea id="fDesc" maxlength="1000" placeholder="Précisions, contexte, liens utiles…"></textarea>
+    </div>
+    <div class="fgrid">
+      <div class="frow">
+        <label for="fResp">Responsable *</label>
+        <input id="fResp" type="text" required maxlength="100" list="respList" placeholder="Nom ou équipe">
+        <datalist id="respList"></datalist>
+      </div>
+      <div class="frow">
+        <label for="fDate">Date butoir *</label>
+        <input id="fDate" type="date" required>
+      </div>
+    </div>
+    <div class="fgrid">
+      <div class="frow">
+        <label for="fPrio">Priorité</label>
+        <select id="fPrio">
+          <option value="haute">Haute</option>
+          <option value="moyenne" selected>Moyenne</option>
+          <option value="basse">Basse</option>
+        </select>
+      </div>
+      <div class="frow">
+        <label for="fStatut">Statut</label>
+        <select id="fStatut">
+          <option value="a-faire" selected>À faire</option>
+          <option value="en-cours">En cours</option>
+          <option value="terminee">Terminée</option>
+        </select>
+      </div>
+    </div>
+    <div class="mbtns">
+      <button class="btn ghost" type="button" id="btnCancel">Annuler</button>
+      <button class="btn" type="submit">Enregistrer</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var KEY="dauphine-actions-v1";
+var STATUTS={"a-faire":"À faire","en-cours":"En cours","terminee":"Terminée"};
+var PRIOS={haute:"Haute",moyenne:"Moyenne",basse:"Basse"};
+var PRIO_ORD={haute:0,moyenne:1,basse:2};
+
+function seed(){
+  return [
+    {id:"a1",titre:"Faire valider le contenu de chaque syllabus par son intervenant",desc:"Validation des 20 syllabus (fichiers 01 à 20) avant envoi, conformément au template Dauphine.",resp:"Chaque intervenant",date:"2027-01-15",prio:"haute",statut:"a-faire"},
+    {id:"a2",titre:"Remplacer les placeholders « [à insérer] » par les photos des intervenants",desc:"20 syllabus concernés ; la photo de l'intervenant figure en première section de chaque fichier.",resp:"Coordination (C. Bardy)",date:"2027-01-15",prio:"haute",statut:"a-faire"},
+    {id:"a3",titre:"Compléter les contacts manquants des fichiers 12 à 20 (sollicitations)",desc:"Intervenants pressentis à verrouiller : ACPR, CNIL, ANSSI ou praticien NIS 2, unité cyber de la gendarmerie, Cybermalveillance.fr, etc.",resp:"Coordination (C. Bardy)",date:"2027-01-08",prio:"haute",statut:"a-faire"},
+    {id:"a4",titre:"Verrouiller les 9 créneaux en sollicitation (modules 12 à 20)",desc:"Confirmer ou remplacer les intervenants pressentis avant l'envoi des convocations.",resp:"Coordination (C. Bardy)",date:"2027-01-08",prio:"haute",statut:"en-cours"},
+    {id:"a5",titre:"Dater tous les supports de cours et documents annexes",desc:"Note du template : dater exercices, QCM et documents annexes de chaque module.",resp:"Chaque intervenant",date:"2027-01-15",prio:"moyenne",statut:"a-faire"},
+    {id:"a6",titre:"Publier la refonte charte Dauphine du planning 2027",desc:"Commit puis push via GitHub Desktop : planning-2027.html, actions.html, syllabus-data.js, logo-dauphine.png.",resp:"ehp ydr",date:"2026-12-15",prio:"moyenne",statut:"a-faire"},
+    {id:"a7",titre:"Réactualiser les statuts des intervenants au fil des confirmations",desc:"Le planning V2 reflète la situation à la mise à jour de décembre 2026 ; à réactualiser à chaque confirmation reçue, jusqu'à la dernière session.",resp:"Coordination (C. Bardy)",date:"2027-03-26",prio:"basse",statut:"en-cours"}
+  ];
+}
+
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw){var p=JSON.parse(raw); if(Array.isArray(p)) return p;}
+  }catch(e){}
+  var s=seed();
+  try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}
+  return s;
+}
+function save(a){ try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){ toast("Erreur d'enregistrement local"); } }
+
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function fmtDate(iso){
+  if(!iso) return "—";
+  var p=String(iso).split("-");
+  if(p.length!==3) return esc(iso);
+  return p[2]+"/"+p[1]+"/"+p[0];
+}
+function today0(){ var d=new Date(); d.setHours(0,0,0,0); return d; }
+function joursRestants(iso){
+  var p=String(iso).split("-"); var d=new Date(+p[0],+p[1]-1,+p[2]);
+  return Math.round((d-today0())/86400000);
+}
+function retard(a){ return a.statut!=="terminee" && a.date && joursRestants(a.date)<0; }
+
+var actions=load();
+var editing=null;
+
+var el=function(id){return document.getElementById(id);};
+var q=el("q"), fStatut=el("fStatut"), fResp=el("fResp"), fTri=el("fTri");
+
+function toast(msg){
+  var t=el("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove("show");},2200);
+}
+
+function respList(){
+  var m={}; actions.forEach(function(a){ if(a.resp) m[a.resp]=1; });
+  return Object.keys(m).sort(function(a,b){return a.localeCompare(b,"fr");});
+}
+function fillRespFilter(){
+  var cur=fResp.value, opts='<option value="">Tous les responsables</option>';
+  respList().forEach(function(r){ opts+='<option value="'+esc(r)+'"'+((r===cur)?" selected":"")+'>'+esc(r)+'</option>'; });
+  fResp.innerHTML=opts;
+  var dl=el("respList"); dl.innerHTML=respList().map(function(r){return '<option value="'+esc(r)+'"></option>';}).join("");
+}
+
+function filtered(){
+  var query=q.value.trim().toLowerCase();
+  var st=fStatut.value, rp=fResp.value, tri=fTri.value;
+  var list=actions.filter(function(a){
+    if(st && a.statut!==st) return false;
+    if(rp && a.resp!==rp) return false;
+    if(query){
+      var hay=(a.titre+" "+(a.desc||"")+" "+(a.resp||"")).toLowerCase();
+      if(hay.indexOf(query)===-1) return false;
+    }
+    return true;
+  });
+  list.sort(function(x,y){
+    if(tri==="prio"){ var p=(PRIO_ORD[x.prio]||9)-(PRIO_ORD[y.prio]||9); if(p!==0) return p; return (x.date||"9999").localeCompare(y.date||"9999"); }
+    if(tri==="resp"){ return (x.resp||"").localeCompare(y.resp||"","fr"); }
+    if(tri==="statut"){ return (x.statut||"").localeCompare(y.statut||""); }
+    if(tri==="titre"){ return (x.titre||"").localeCompare(y.titre||"","fr"); }
+    var dx=x.date||"9999", dy=y.date||"9999";
+    if(dx!==dy) return dx.localeCompare(dy);
+    return (x.titre||"").localeCompare(y.titre||"","fr");
+  });
+  return list;
+}
+
+function renderStats(){
+  var t=actions.length, af=0, ec=0, te=0, ret=0;
+  actions.forEach(function(a){
+    if(a.statut==="a-faire") af++;
+    else if(a.statut==="en-cours") ec++;
+    else if(a.statut==="terminee") te++;
+    if(retard(a)) ret++;
+  });
+  el("stats").innerHTML=
+    '<div class="stat"><b>'+t+'</b>au total</div>'+
+    '<div class="stat"><b>'+af+'</b>à faire</div>'+
+    '<div class="stat"><b>'+ec+'</b>en cours</div>'+
+    '<div class="stat"><b>'+te+'</b>terminées</div>'+
+    '<div class="stat"><b>'+ret+'</b>en retard</div>';
+}
+
+function render(){
+  renderStats();
+  fillRespFilter();
+  var list=filtered();
+  var tb=el("tbody");
+  el("empty").style.display=list.length?"none":"block";
+  tb.innerHTML=list.map(function(a){
+    var jr=joursRestants(a.date), isRet=retard(a);
+    var jtxt = a.date ? (isRet ? ("il y a "+(-jr)+" j") : (jr===0 ? "aujourd'hui" : ("dans "+jr+" j"))) : "";
+    var stBadge='<span class="badge st-'+esc(a.statut)+'">'+esc(STATUTS[a.statut]||a.statut)+'</span>';
+    var prBadge='<span class="badge b-'+esc(a.prio)+'">'+esc(PRIOS[a.prio]||a.prio)+'</span>';
+    var dateCell='<span class="datecell'+(isRet?" retard":"")+'">'+fmtDate(a.date)+(jtxt?'<span class="jx">'+esc(jtxt)+'</span>':"")+'</span>'+(isRet?' <span class="badge b-retard">En retard</span>':'');
+    var doneBtn = a.statut==="terminee"
+      ? '<button class="btn ghost small" data-act="reopen" data-id="'+esc(a.id)+'" type="button">Rouvrir</button>'
+      : '<button class="btn ghost small" data-act="done" data-id="'+esc(a.id)+'" type="button">Terminer</button>';
+    return '<tr class="'+(a.statut==="terminee"?"done":"")+'">'+
+      '<td>'+stBadge+'</td>'+
+      '<td><div class="atitre">'+esc(a.titre)+'</div>'+(a.desc?'<div class="adesc">'+esc(a.desc)+'</div>':'')+'</td>'+
+      '<td>'+esc(a.resp||"—")+'</td>'+
+      '<td>'+dateCell+'</td>'+
+      '<td>'+prBadge+'</td>'+
+      '<td><div class="rowbtns">'+doneBtn+
+        '<button class="btn ghost small" data-act="edit" data-id="'+esc(a.id)+'" type="button">Modifier</button>'+
+        '<button class="btn danger small" data-act="del" data-id="'+esc(a.id)+'" type="button">Supprimer</button>'+
+      '</div></td></tr>';
+  }).join("");
+}
+
+function openModal(a){
+  editing = a ? a.id : null;
+  el("modalTitle").textContent = a ? "Modifier l'action" : "Nouvelle action";
+  el("fId").value = a ? a.id : "";
+  el("fTitre").value = a ? a.titre : "";
+  el("fDesc").value = a ? (a.desc||"") : "";
+  el("fResp").value = a ? (a.resp||"") : "";
+  el("fDate").value = a ? (a.date||"") : "";
+  el("fPrio").value = a ? (a.prio||"moyenne") : "moyenne";
+  el("fStatut").value = a ? (a.statut||"a-faire") : "a-faire";
+  el("overlay").classList.add("open");
+  el("fTitre").focus();
+}
+function closeModal(){ el("overlay").classList.remove("open"); editing=null; }
+
+el("btnNew").addEventListener("click",function(){ openModal(null); });
+el("btnCancel").addEventListener("click",closeModal);
+el("overlay").addEventListener("click",function(e){ if(e.target===this) closeModal(); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeModal(); });
+
+el("form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var rec={
+    id: el("fId").value || ("a"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)),
+    titre: el("fTitre").value.trim(),
+    desc: el("fDesc").value.trim(),
+    resp: el("fResp").value.trim(),
+    date: el("fDate").value,
+    prio: el("fPrio").value,
+    statut: el("fStatut").value
+  };
+  if(!rec.titre || !rec.resp || !rec.date){ toast("Intitulé, responsable et date butoir sont obligatoires."); return; }
+  if(editing){
+    var i=actions.findIndex(function(a){return a.id===editing;});
+    if(i>=0) actions[i]=rec;
+  }else{
+    actions.push(rec);
+  }
+  save(actions); closeModal(); render();
+  toast(editing ? "Action modifiée." : "Action ajoutée.");
+});
+
+el("tbody").addEventListener("click",function(e){
+  var b=e.target.closest("button[data-act]");
+  if(!b) return;
+  var id=b.getAttribute("data-id");
+  var act=b.getAttribute("data-act");
+  var i=actions.findIndex(function(a){return a.id===id;});
+  if(i<0) return;
+  if(act==="del"){
+    if(confirm("Supprimer définitivement l'action « "+actions[i].titre+" » ?")){
+      actions.splice(i,1); save(actions); render(); toast("Action supprimée.");
+    }
+  }else if(act==="edit"){
+    openModal(actions[i]);
+  }else if(act==="done"){
+    actions[i].statut="terminee"; save(actions); render(); toast("Action marquée terminée.");
+  }else if(act==="reopen"){
+    actions[i].statut="a-faire"; save(actions); render(); toast("Action rouverte.");
+  }
+});
+
+[q,fStatut,fResp,fTri].forEach(function(c){ c.addEventListener("input",render); c.addEventListener("change",render); });
+
+el("btnExport").addEventListener("click",function(){
+  var blob=new Blob([JSON.stringify(actions,null,2)],{type:"application/json"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  var d=new Date();
+  a.href=url; a.download="actions-dauphine-"+d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0")+".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  toast("Export JSON effectué.");
+});
+el("btnImport").addEventListener("click",function(){ el("fileImport").click(); });
+el("fileImport").addEventListener("change",function(e){
+  var f=e.target.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var p=JSON.parse(r.result);
+      if(!Array.isArray(p)) throw new Error("format");
+      p.forEach(function(a,i){ if(!a.id) a.id="imp"+i+"-"+Date.now().toString(36); });
+      actions=p; save(actions); render(); toast("Import réussi ("+p.length+" actions).");
+    }catch(err){ toast("Fichier JSON invalide."); }
+    el("fileImport").value="";
+  };
+  r.readAsText(f);
+});
+el("btnReset").addEventListener("click",function(){
+  if(confirm("Réinitialiser la liste avec les actions d'exemple ? Les actions personnalisées seront perdues.")){
+    actions=seed(); save(actions); render(); toast("Liste réinitialisée.");
+  }
+});
+
+render();
+})();
+</script>
+</body>
+</html>

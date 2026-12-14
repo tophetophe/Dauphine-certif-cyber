@@ -204,14 +204,27 @@ function seed(){
     {id:"a4",titre:"Verrouiller les 9 créneaux en sollicitation (modules 12 à 20)",desc:"Confirmer ou remplacer les intervenants pressentis avant l'envoi des convocations.",resp:"Coordination (C. Bardy)",date:"2027-01-08",prio:"haute",statut:"en-cours"},
     {id:"a5",titre:"Dater tous les supports de cours et documents annexes",desc:"Note du template : dater exercices, QCM et documents annexes de chaque module.",resp:"Chaque intervenant",date:"2027-01-15",prio:"moyenne",statut:"a-faire"},
     {id:"a6",titre:"Publier la refonte charte Dauphine du planning 2027",desc:"Commit puis push via GitHub Desktop : planning-2027.html, actions.html, syllabus-data.js, syllabus/*.html, syllabus-editor.*, logo-dauphine-exec-horiz.png, logo-dauphine-exec-carre.jpg.",resp:"ehp ydr",date:"2026-12-15",prio:"moyenne",statut:"a-faire"},
-    {id:"a7",titre:"Réactualiser les statuts des intervenants au fil des confirmations",desc:"Le planning V2 reflète la situation à la mise à jour de décembre 2026 ; à réactualiser à chaque confirmation reçue, jusqu'à la dernière session.",resp:"Coordination (C. Bardy)",date:"2027-03-26",prio:"basse",statut:"en-cours"}
+    {id:"a7",titre:"Réactualiser les statuts des intervenants au fil des confirmations",desc:"Le planning V2 reflète la situation à la mise à jour de décembre 2026 ; à réactualiser à chaque confirmation reçue, jusqu'à la dernière session.",resp:"Coordination (C. Bardy)",date:"2027-03-26",prio:"basse",statut:"en-cours"},
+    {id:"a8",titre:"Contacter les intervenants pressentis pour le créneau n° 24 — Métier de RSSI, PSSI après NIS 2, tableau de bord cyber du conseil (12/3/2027, 9h00-12h30)",desc:"Candidats : Thibaut Roynette, RSSI France de Danone (intervenant IDC IT Security Summit France) ; Christophe Mazzola, Practicing CISO, fondateur de Cyber Academy, formateur PECB NIS 2. Co-animation CERT/CSIRT à confirmer en parallèle. Détails et sources : propositions-intervenants-2026-12.md.",resp:"Coordination (C. Bardy)",date:"2027-01-08",prio:"haute",statut:"a-faire"},
+    {id:"a9",titre:"Contacter les intervenants pressentis pour le créneau n° 5 — DPO ou AI Protection Officer (4/2/2027, 15h45-17h45)",desc:"Candidats : Jacques Aoun (pressenti, cité par Sophie Schiller le 30/09) ; Laurent Caron, avocat, DPO, ex-CNIL, RGPD & IA (AI Act), AIPD. Détails et sources : propositions-intervenants-2026-12.md.",resp:"Coordination (C. Bardy)",date:"2027-01-08",prio:"haute",statut:"a-faire"},
+    {id:"a10",titre:"Contacter les intervenants pressentis pour le créneau n° 4 — Atelier analyse d'impact sur un système d'IA de tarification (4/2/2027, 13h30-15h30)",desc:"Candidats : Arnaud Latil (priorité de relance) ; Me David Atias, avocat au Barreau de Paris, spécialiste FRIA art. 27 AI Act (atiasavocats.com) ; Julien Riant, avocat, méthode FRIA (riant-avocat.fr) ; Christophe Saint-Pierre, MDP Data Protection, articulation FRIA/AIPD. Détails et sources : propositions-intervenants-2026-12.md.",resp:"Coordination (C. Bardy)",date:"2027-01-08",prio:"haute",statut:"a-faire"}
   ];
 }
 
 function load(){
   try{
     var raw=localStorage.getItem(KEY);
-    if(raw){var p=JSON.parse(raw); if(Array.isArray(p)) return p;}
+    if(raw){
+      var p=JSON.parse(raw);
+      if(Array.isArray(p)){
+        // fusionne les nouvelles actions d'exemple ajoutées au code si elles manquent dans la liste enregistrée
+        var have={}; p.forEach(function(a){ if(a&&a.id) have[a.id]=1; });
+        var added=false;
+        seed().forEach(function(a){ if(a&&a.id&&!have[a.id]){ p.push(a); added=true; } });
+        if(added){ try{ localStorage.setItem(KEY,JSON.stringify(p)); }catch(e){} }
+        return p;
+      }
+    }
   }catch(e){}
   var s=seed();
   try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){}

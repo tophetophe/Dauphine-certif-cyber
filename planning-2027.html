@@ -59,6 +59,11 @@ details li{margin-bottom:3px}
 .msec h3{color:var(--navy);font-size:1.02rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .msec .tot{font-size:.78rem;color:var(--muted);margin:2px 0 10px}
 .empty{padding:40px;text-align:center;color:var(--muted)}
+.syllinks{margin-top:7px;display:flex;flex-wrap:wrap;gap:6px}
+.syl{font-size:.72rem;border:1px solid var(--line);border-radius:10px;padding:2px 9px;color:var(--navy2);text-decoration:none;background:#f2f5fb}
+.syl:hover{background:var(--newbg);border-color:var(--new);color:var(--new)}
+.dl{display:inline-block;margin-top:10px;font-size:.8rem;background:var(--navy);color:#fff;border-radius:6px;padding:5px 12px;text-decoration:none}
+.dl:hover{background:var(--navy2)}
 footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;font-size:.75rem;color:var(--muted)}
 @media(max-width:700px){header,nav{padding-left:16px;padding-right:16px} .searchwrap{width:100%;margin:8px 0} .searchwrap input{width:100%}}
 </style>
@@ -77,6 +82,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;font-size:.75rem;color
   <button class="tab active" data-tab="programme">Vue programme</button>
   <button class="tab" data-tab="intervenants">Vue par intervenant</button>
   <button class="tab" data-tab="modules">Vue par module</button>
+  <button class="tab" data-tab="syllabus">Vue syllabus</button>
   <div class="searchwrap"><input id="q" type="search" placeholder="Rechercher (thème, intervenant, contenu…)"></div>
 </nav>
 
@@ -90,12 +96,12 @@ const D = [
 // ---------- SESSION 1 : 4-5/2/2027 ----------
 {id:1, s:1, j:"Jeudi", d:"4/2/2027", de:"9:00", a:"9:30", h:0.5, mod:"Ouverture", theme:"Ouverture", col:"#6b7a90",
  t:"Ouverture du certificat : objectifs, méthode, modalités d'évaluation + présentation du cas pratique",
- c:["Posture du certificat : le compliance officer, point de coordination direction/RSSI/DPO/superviseurs","Grille d'évaluation arbitrée et publiée (QCM de session, cas pratique écrit/oral, assiduité)","Présentation du cas pratique fil rouge et du dossier attendu en mars","Règles du jeu : confidentialité des RETEX (Chatham House), constitution des groupes d'ateliers"],
+ c:["Posture du certificat : le compliance officer, point de coordination direction/RSSI/DPO/superviseurs","Grille d'évaluation arbitrée et publiée (QCM de session, cas pratique écrit/oral, assiduité)","Présentation du cas pratique fil rouge et du dossier attendu en mars","Règles du jeu : confidentialité des RETEX (Chatham House), constitution des groupes d'ateliers","Annonce orale de la grille d'évaluation arbitrée dès l'ouverture du certificat"],
  i:["Christophe Bardy","Xavier Leonetti"], st:"ok",
  n:"Conforme au programme proposé. Annoncer la grille d'évaluation arbitrée dès l'ouverture."},
 {id:2, s:1, j:"Jeudi", d:"4/2/2027", de:"9:30", a:"10:30", h:1, mod:"Cyberespace, menaces et souveraineté numérique", theme:"Menaces", col:"#8b1e3f",
  t:"Menaces 2027 et écosystème français : typologies d'attaques, ANSSI, CERT-FR, CSIRT régionaux",
- c:["Typologies 2026-2027 : rançongiciels et double extorsion, compromission de chaîne d'approvisionnement, attaque de prestataires cloud, fraude au président assistée par IA","Données françaises 2026 : environ 185 revendications de fuite de données T1-T3, vague de l'été (santé, fichiers fiscaux, annuaires d'élus)","Qui fait quoi : ANSSI, CERT-FR, CSIRT régionaux, Cybermalveillance.fr — canaux mobilisables par le CO","Passage de témoins vers les obligations : pourquoi le législateur a durci (NIS 2, DORA, CRA)"],
+ c:["Typologies 2026-2027 : rançongiciels et double extorsion, compromission de chaîne d'approvisionnement, attaque de prestataires cloud, fraude au président assistée par IA","Données françaises 2026 : environ 185 revendications de fuite de données T1-T3, vague de l'été (santé, fichiers fiscaux, annuaires d'élus)","Qui fait quoi : ANSSI, CERT-FR, CSIRT régionaux, Cybermalveillance.fr — canaux mobilisables par le CO","Passage de témoins vers les obligations : pourquoi le législateur a durci (NIS 2, DORA, CRA)","Données françaises 2026 actualisables à J-1 : rafraîchir les chiffres la veille de la session"],
  i:["Xavier Leonetti"], st:"ok",
  n:"AJUSTEMENT : ancrer la séquence sur les données françaises 2026, actualisables à J-1."},
 {id:3, s:1, j:"Jeudi", d:"4/2/2027", de:"10:30", a:"12:30", h:2, mod:"Cyberespace, menaces et souveraineté numérique", theme:"Souveraineté", col:"#8b1e3f",
@@ -129,12 +135,12 @@ const D = [
  n:"Conforme (volet tiers bien couvert) ; co-animation praticienne à l'étude (Guzel Bodur ou Kerforne)."},
 {id:9, s:1, j:"Vendredi", d:"5/2/2027", de:"13:30", a:"16:00", h:2.5, mod:"Cyber Resilience Act", theme:"CRA", col:"#b26a00",
  t:"Cyber Resilience Act : sécurité dès la conception, marquage CE, responsabilités fabricants, importateurs, distributeurs",
- c:["Champ du CRA et articulation avec les autres régimes : qui fait quoi (fabricant, importateur, distributeur)","Déjà applicable : signalement des failles activement exploitées depuis le 11/09/2025, gestion des vulnérabilités","À venir 2027-2028 : exigences essentielles, marquage CE numérique, présomption de conformité via normes harmonisées","Conséquences pour l'acheteur : clauses, exigences fournisseurs, SBOM, lien avec le registre DORA","Mini-cas : qualification d'un produit acheté par l'entreprise fictive"],
+ c:["Champ du CRA et articulation avec les autres régimes : qui fait quoi (fabricant, importateur, distributeur)","Déjà applicable : signalement des failles activement exploitées depuis le 11/09/2025, gestion des vulnérabilités","À venir 2027-2028 : exigences essentielles, marquage CE numérique, présomption de conformité via normes harmonisées","Conséquences pour l'acheteur : clauses, exigences fournisseurs, SBOM, lien avec le registre DORA","Mini-cas : qualification d'un produit acheté par l'entreprise fictive","Préparation du lien avec la séquence de notification unifiée du vendredi 5/2 (16h00-17h30)"],
  i:["Justine Sinibaldi"], st:"ok",
  n:"AJUSTEMENT (CRA) : distinguer applicable aujourd'hui et échéances 2027-2028 ; préparer le lien avec la séquence de notification."},
 {id:10, s:1, j:"Vendredi", d:"5/2/2027", de:"16:00", a:"17:30", h:1.5, mod:"Notification unifiée", theme:"Notification", col:"#c8102e",
  t:"Trois délais pour un incident : construire une procédure unique de notification ACPR, ANSSI, CNIL et signalement CRA",
- c:["Les horloges : NIS 2 (24 h / 72 h), DORA (4 h / 24 h, initial, intermédiaire, final), RGPD (72 h), CRA (24 h)","Qui notifier, quand, avec quel contenu, et qui décide","Une seule procédure : qualification de l'incident, maillage des responsables, gabarits, traçabilité des décisions, articulation avec la cellule de crise","Atelier : rédiger la matrice de qualification et le gabarit de notification du fil rouge","Pièges de responsabilité : délais manqués, notification incomplète, dirigeants impliqués"],
+ c:["Les horloges : NIS 2 (24 h / 72 h), DORA (4 h / 24 h, initial, intermédiaire, final), RGPD (72 h), CRA (24 h)","Qui notifier, quand, avec quel contenu, et qui décide","Une seule procédure : qualification de l'incident, maillage des responsables, gabarits, traçabilité des décisions, articulation avec la cellule de crise","Atelier : rédiger la matrice de qualification et le gabarit de notification du fil rouge","Pièges de responsabilité : délais manqués, notification incomplète, dirigeants impliqués","Support remis en séance : matrice des délais de notification (NIS 2, DORA, RGPD, CRA) et gabarits de notification"],
  i:["Anne-Marie Pecoraro","Edouard Lemoalle"], st:"ok",
  n:"Séquence clé du programme proposé, conservée. AJUSTEMENT : ajouter le canal CRA (actif depuis le 11/09/2025) et livrer la matrice des délais en support."},
 {id:11, s:1, j:"Vendredi", d:"5/2/2027", de:"17:45", a:"18:00", h:0.25, mod:"Évaluation", theme:"Évaluation", col:"#4a5568",
@@ -164,7 +170,7 @@ const D = [
  n:"NOUVEAU (rééquilibrage IA/cyber) : le programme arrêté enseignait l'architecture du règlement sur un calendrier périmé depuis l'omnibus. Ce créneau rend le calendrier juste et outille l'inventaire."},
 {id:16, s:2, j:"Vendredi", d:"26/2/2027", de:"9:00", a:"10:30", h:1.5, mod:"Règlement européen sur l'IA", theme:"IA", col:"#7027c3",
  t:"Architecture du règlement IA (calendrier post-omnibus) et gouvernance algorithmique",
- c:["Classification par niveau de risque, pratiques interdites, systèmes à haut risque, obligations de transparence","Qui est quoi dans la chaîne : fournisseur, déployeur, importateur, distributeur — comment une entreprise change de rôle sans s'en apercevoir","Construire la gouvernance : comité, inventaire, procédure d'évaluation avant mise en production","Qualification d'un cas d'usage par les participants"],
+ c:["Classification par niveau de risque, pratiques interdites, systèmes à haut risque, obligations de transparence","Qui est quoi dans la chaîne : fournisseur, déployeur, importateur, distributeur — comment une entreprise change de rôle sans s'en apercevoir","Construire la gouvernance : comité, inventaire, procédure d'évaluation avant mise en production","Qualification d'un cas d'usage par les participants","Calendrier recalé sur le post-omnibus (règlement (UE) 2026/1744) ; séquence prolongée par le créneau du jeudi 25/2 après-midi (15h45-17h15)"],
  i:["Christelle Petit"], st:"ok",
  n:"AJUSTEMENT : structure conservée, calendrier recalé sur le post-omnibus ; prolongé par le créneau du 25/02 après-midi."},
 {id:17, s:2, j:"Vendredi", d:"26/2/2027", de:"10:30", a:"12:30", h:2, mod:"Règlement européen sur l'IA", theme:"IA", col:"#7027c3",
@@ -271,6 +277,58 @@ const ROLES = {
  "Cybermalveillance.fr (à contacter)":"Parade organisationnelle — à verrouiller"
 };
 
+const SYLL=[
+ {f:"01-christophe-bardy.docx",mod:"Ouverture, conformité augmentée, évaluation",int:"Christophe Bardy (coordinateur, GRACES)",cr:"Ouverture 4/2 9h00 · Conformité augmentée 11/3 15h45 · Examen final 26/3 14h00",st:"ok"},
+ {f:"02-xavier-leonetti.docx",mod:"Cyberespace, menaces et souveraineté numérique",int:"Xavier Leonetti (Cour des comptes)",cr:"4/2 : co-ouverture 9h00, menaces 9h30, souveraineté cloud 10h30",st:"ok"},
+ {f:"03-marc-antoine-le-dieu.docx",mod:"DORA + NIS 2",int:"Marc-Antoine Le Dieu (avocat)",cr:"DORA 5/2 (9h00, 10h00, 11h00) · NIS 2 26/2 (13h30, 15h15)",st:"ok"},
+ {f:"04-justine-sinibaldi.docx",mod:"Cyber Resilience Act (CRA)",int:"Justine Sinibaldi (Feral)",cr:"5/2 13h30-16h00",st:"ok"},
+ {f:"05-pecoraro-lemoalle.docx",mod:"Procédure unique de notification d'incident",int:"Anne-Marie Pecoraro (Fidal) + Edouard Lemoalle",cr:"5/2 16h00-17h30",st:"ok"},
+ {f:"06-diane-rambaldini.docx",mod:"RGPD socle/omnibus + transferts internationaux/Data Act",int:"Diane Rambaldini (avocate)",cr:"25/2 10h30-12h30 et 13h30-15h30",st:"ok"},
+ {f:"07-christelle-petit.docx",mod:"Règlement européen sur l'IA (post-omnibus, gouvernance, RGPD × IA)",int:"Christelle Petit",cr:"25/2 15h45-17h15 · 26/2 9h00-10h30 et 10h30-12h30",st:"ok"},
+ {f:"08-benjamin-marechal.docx",mod:"Anatomie de crise + RETEX",int:"Benjamin Marechal",cr:"11/3 9h00-12h30 et 13h30-15h30",st:"ok"},
+ {f:"09-anthony-vandepeutte.docx",mod:"Due diligence cyber fournisseur (RegTech)",int:"Anthony Vandepeutte",cr:"12/3 13h45-17h15",st:"ok"},
+ {f:"10-alexandre-madrelle.docx",mod:"Hygiène numérique + fraude assistée par IA",int:"Alexandre Madrelle",cr:"25/3 9h00-12h30 et 13h30-17h30",st:"ok"},
+ {f:"11-teddy-ramanakasina.docx",mod:"Parade organisationnelle anti-fraude",int:"Teddy Ramanakasina",cr:"26/3 9h00-12h30",st:"ok"},
+ {f:"12-arnaud-latil-SOLLCTATION.docx",mod:"Atelier analyse d'impact IA",int:"Arnaud Latil (à verrouiller)",cr:"4/2 13h30-15h30 (+ co 25/2 15h45)",st:"todo"},
+ {f:"13-jacques-aoun-SOLLCTATION.docx",mod:"DPO / AI Protection Officer",int:"Jacques Aoun (à verrouiller)",cr:"4/2 15h45-17h45",st:"todo"},
+ {f:"14-intervenant-acpr-SOLLCTATION.docx",mod:"Attentes du superviseur DORA",int:"Intervenant ACPR (à identifier)",cr:"5/2 10h00-11h00",st:"todo"},
+ {f:"15-intervenant-cnil-SOLLCTATION.docx",mod:"Priorités de contrôle CNIL + doctrine IA",int:"Intervenant CNIL (à identifier)",cr:"25/2 9h00-10h30",st:"todo"},
+ {f:"16-anssi-praticien-nis2-SOLLCTATION.docx",mod:"Assujettissement NIS 2 / ReCyF (loi Résilience)",int:"ANSSI ou praticien NIS 2 (à verrouiller)",cr:"26/2 13h30-15h00",st:"todo"},
+ {f:"17-jouffin-lancian-SOLLCTATION.docx",mod:"NIS 2 obligations opérationnelles + responsabilité des dirigeants",int:"E. Jouffin ou Q. Lancian (à solliciter)",cr:"26/2 15h15-17h15",st:"todo"},
+ {f:"18-cert-csirt-rssi-SOLLCTATION.docx",mod:"Métier de RSSI + tableau de bord conseil",int:"CERT/CSIRT + RSSI d'entreprise (à verrouiller)",cr:"12/3 9h00-12h30",st:"todo"},
+ {f:"19-gendarmerie-unccg-SOLLCTATION.docx",mod:"Fraude assistée par IA (co-intervention)",int:"Unité nationale cyber de la gendarmerie (à verrouiller)",cr:"25/3 13h30-17h30",st:"todo"},
+ {f:"20-cybermalveillance-SOLLCTATION.docx",mod:"Parade anti-fraude (co-intervention)",int:"Cybermalveillance.fr (à verrouiller)",cr:"26/3 9h00-12h30",st:"todo"}
+];
+const SYL_BY_INT={
+ "Christophe Bardy":"01-christophe-bardy.docx",
+ "Xavier Leonetti":"02-xavier-leonetti.docx",
+ "Marc-Antoine Le Dieu":"03-marc-antoine-le-dieu.docx",
+ "Justine Sinibaldi":"04-justine-sinibaldi.docx",
+ "Anne-Marie Pecoraro":"05-pecoraro-lemoalle.docx",
+ "Edouard Lemoalle":"05-pecoraro-lemoalle.docx",
+ "Diane Rambaldini":"06-diane-rambaldini.docx",
+ "Christelle Petit":"07-christelle-petit.docx",
+ "Benjamin Marechal":"08-benjamin-marechal.docx",
+ "Anthony Vandepeutte":"09-anthony-vandepeutte.docx",
+ "Alexandre Madrelle":"10-alexandre-madrelle.docx",
+ "Teddy Ramanakasina":"11-teddy-ramanakasina.docx",
+ "Arnaud Latil":"12-arnaud-latil-SOLLCTATION.docx",
+ "Arnaud Latil (à relancer)":"12-arnaud-latil-SOLLCTATION.docx",
+ "Jacques Aoun (à solliciter)":"13-jacques-aoun-SOLLCTATION.docx",
+ "Intervenant ACPR (à identifier)":"14-intervenant-acpr-SOLLCTATION.docx",
+ "Intervenant CNIL (à identifier)":"15-intervenant-cnil-SOLLCTATION.docx",
+ "ANSSI ou praticien NIS 2 (à verrouiller)":"16-anssi-praticien-nis2-SOLLCTATION.docx",
+ "Emmanuel Jouffin ou Quentin Lancian (à solliciter)":"17-jouffin-lancian-SOLLCTATION.docx",
+ "Responsable CERT/CSIRT (à identifier)":"18-cert-csirt-rssi-SOLLCTATION.docx",
+ "RSSI d'entreprise (co-animation)":"18-cert-csirt-rssi-SOLLCTATION.docx",
+ "Unité nationale cyber de la gendarmerie (à contacter)":"19-gendarmerie-unccg-SOLLCTATION.docx",
+ "Cybermalveillance.fr (à contacter)":"20-cybermalveillance-SOLLCTATION.docx"
+};
+function sylLinks(x){
+  const seen={}, out=[];
+  x.i.forEach(n=>{const f=SYL_BY_INT[n]; if(f && !seen[f]){seen[f]=1; out.push('<a class="syl" href="syllabus/'+f+'" title="Syllabus de '+esc(n)+'">Syllabus</a>');}});
+  return out.length?'<div class="syllinks">'+out.join(" ")+'</div>':"";
+}
 let tab="programme", q="";
 
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
@@ -304,7 +362,8 @@ function stats(){
     '<div class="stat"><b>4</b>sessions (4/2 → 26/3/2027)</div>'+
     '<div class="stat"><b>'+nb+'</b>créneaux de cours et ateliers</div>'+
     '<div class="stat"><b>'+inter.size+'</b>intervenants identifiés</div>'+
-    '<div class="stat"><b>'+todo+'</b>créneaux à verrouiller</div>';
+    '<div class="stat"><b>'+todo+'</b>créneaux à verrouiller</div>'+
+    '<div class="stat"><b>'+SYLL.length+'</b>syllabus (dossier syllabus/)</div>';
   // barre thématique
   const themes={}; D.forEach(x=>{themes[x.theme]=(themes[x.theme]||0)+x.h});
   const bar=document.getElementById("bar"), leg=document.getElementById("legend");
@@ -325,8 +384,8 @@ function vueProgramme(){
       '<span class="mod" style="background:'+(x.col||"#888")+'1a;color:'+(x.col||"#888")+'">'+esc(x.mod)+'</span>'+
       '<span class="title">'+esc(x.t)+'</span>'+
       stBadge(x)+' '+evBadge(x)+
-      '</div><div class="meta"><b>Intervenant(s) :</b> '+x.i.map(esc).join(" · ")+'</div>'+
-      content(x)+note(x)+'</div>';
+      '</div><div class="meta"><b>Intervenant(s) :</b> '+x.i.map(esc).join(" · ")+'</div>'+sylLinks(x)+
+      content(x)+'</div>';
   });
   return out;
 }
@@ -341,10 +400,15 @@ function vueIntervenants(){
     const list=map[n];
     const tot=list.reduce((a,x)=>a+x.h,0)/ (list[0].i.length||1);
     const todo=list.some(x=>x.st==="todo");
+    const sf=SYL_BY_INT[n];
+    const syl= sf ? '<div class="syllinks"><a class="syl" href="syllabus/'+sf+'" title="Télécharger le syllabus de '+esc(n)+'">Syllabus : '+esc(sf)+'</a></div>' : "";
+    const dates=[...new Set(list.map(x=>x.j+" "+x.d))].join(" · ");
     return '<div class="icard"><div class="iname">'+esc(n)+'</div>'+
       '<div class="irole">'+esc(ROLES[n]||"")+'</div>'+
       '<div class="ihours">'+fmt(list.reduce((a,x)=>a+x.h/(x.i.length||1),0))+' h · '+list.length+' créneau'+(list.length>1?"x":"")+' '+
       (todo?'<span class="badge b-todo">À verrouiller</span>':'<span class="badge b-ok">Confirmé</span>')+'</div>'+
+      '<div class="ihours"><b>Dates d’intervention :</b> '+esc(dates)+'</div>'+
+      syl+
       list.map(x=>'<div class="item"><span class="when">S'+x.s+' · '+x.j+' '+x.d+' · '+x.de+'–'+x.a+'</span><br>'+esc(x.t)+'</div>').join("")+
       '</div>';
   }).join("")+'</div>';
@@ -367,14 +431,27 @@ function vueModules(){
         '<span class="duree">'+x.j+' '+x.d+' · '+fmt(x.h)+' h</span>'+
         '<span class="title">'+esc(x.t)+'</span>'+
         stBadge(x)+' '+evBadge(x)+
-        '</div><div class="meta"><b>Intervenant(s) :</b> '+x.i.map(esc).join(" · ")+'</div>'+
+        '</div><div class="meta"><b>Intervenant(s) :</b> '+x.i.map(esc).join(" · ")+'</div>'+sylLinks(x)+
         content(x)+note(x)+'</div>').join("")+
       '</div>';
   }).join("");
 }
 
+function vueSyllabus(){
+  function card(s){
+    return '<div class="icard"><div class="iname">'+esc(s.mod)+'</div>'+
+      '<div class="irole">'+esc(s.int)+'</div>'+
+      '<div class="ihours">'+esc(s.cr)+' · '+(s.st==="todo"?'<span class="badge b-todo">À verrouiller</span>':'<span class="badge b-ok">Confirmé</span>')+'</div>'+
+      '<div class="item"><span class="when">'+esc(s.f)+'</span></div>'+
+      '<a class="dl" href="syllabus/'+s.f+'">Télécharger le syllabus (.docx)</a></div>';
+  }
+  return '<h2 class="session">Syllabus des intervenants <small>— 20 fichiers au format du template Dauphine, dossier <code>syllabus/</code></small></h2>'+
+    '<p class="meta" style="margin:4px 0 14px">Structure du template : cartouche INTITULÉ / INTERVENANT(S), logo conservé, 8 sections. Photos en placeholder « [à insérer] » ; validation du contenu par chaque intervenant avant le 15/01/2027.</p>'+
+    '<div class="grid">'+SYLL.map(card).join("")+'</div>';
+}
+
 function render(){
-  document.getElementById("view").innerHTML = tab==="programme"?vueProgramme():tab==="intervenants"?vueIntervenants():vueModules();
+  document.getElementById("view").innerHTML = tab==="programme"?vueProgramme():tab==="intervenants"?vueIntervenants():tab==="modules"?vueModules():vueSyllabus();
 }
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
   document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));

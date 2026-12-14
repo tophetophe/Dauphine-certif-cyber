@@ -113,7 +113,6 @@ footer{max-width:1100px;margin:0 auto;padding:14px 20px 40px;font-size:.75rem;co
 
 <footer>Université Paris Dauphine – PSL · Dauphine Executive Education — Planning V2 issu de la gap analysis de décembre 2026. Créneaux « Nouveau » : rééquilibrage IA/cyber demandé (IA ≈ 10,5 h). Les statuts reflètent la situation des intervenants à la MAJ de décembre 2026 ; à réactualiser au fil des confirmations.</footer>
 
-<script src="syllabus-data.js"></script>
 <script>
 "use strict";
 const D = [
@@ -302,7 +301,6 @@ const ROLES = {
 };
 
 const SYLL=[
- {f:"01-christophe-bardy.docx",mod:"Ouverture, conformité augmentée, évaluation",int:"Christophe Bardy (coordinateur, GRACES)",cr:"Ouverture 4/2 9h00 · Conformité augmentée 11/3 15h45 · Examen final 26/3 14h00",st:"ok"},
  {f:"02-xavier-leonetti.docx",mod:"Cyberespace, menaces et souveraineté numérique",int:"Xavier Leonetti (Cour des comptes)",cr:"4/2 : co-ouverture 9h00, menaces 9h30, souveraineté cloud 10h30",st:"ok"},
  {f:"03-marc-antoine-le-dieu.docx",mod:"DORA + NIS 2",int:"Marc-Antoine Le Dieu (avocat)",cr:"DORA 5/2 (9h00, 10h00, 11h00) · NIS 2 26/2 (13h30, 15h15)",st:"ok"},
  {f:"04-justine-sinibaldi.docx",mod:"Cyber Resilience Act (CRA)",int:"Justine Sinibaldi (Feral)",cr:"5/2 13h30-16h00",st:"ok"},
@@ -324,7 +322,6 @@ const SYLL=[
  {f:"20-cybermalveillance-SOLLCTATION.docx",mod:"Parade anti-fraude (co-intervention)",int:"Cybermalveillance.fr (à verrouiller)",cr:"26/3 9h00-12h30",st:"todo"}
 ];
 const SYL_BY_INT={
- "Christophe Bardy":"01-christophe-bardy.docx",
  "Xavier Leonetti":"02-xavier-leonetti.docx",
  "Marc-Antoine Le Dieu":"03-marc-antoine-le-dieu.docx",
  "Justine Sinibaldi":"04-justine-sinibaldi.docx",
@@ -350,7 +347,7 @@ const SYL_BY_INT={
 };
 function sylLinks(x){
   const seen={}, out=[];
-  x.i.forEach(n=>{const f=SYL_BY_INT[n]; if(f && !seen[f]){seen[f]=1; out.push('<a class="syl" href="syllabus/'+f+'" title="Syllabus de '+esc(n)+'">Syllabus</a>');}});
+  x.i.forEach(n=>{const f=SYL_BY_INT[n]; if(f && !seen[f]){seen[f]=1; out.push('<a class="syl" href="syllabus/'+f.replace(/\.docx$/,".html")+'" target="_blank" rel="noopener" title="Ouvrir le syllabus de '+esc(n)+' dans un nouvel onglet">Syllabus</a>');}});
   return out.length?'<div class="syllinks">'+out.join(" ")+'</div>':"";
 }
 let tab="programme", q="";
@@ -425,7 +422,7 @@ function vueIntervenants(){
     const tot=list.reduce((a,x)=>a+x.h,0)/ (list[0].i.length||1);
     const todo=list.some(x=>x.st==="todo");
     const sf=SYL_BY_INT[n];
-    const syl= sf ? '<div class="syllinks"><a class="syl" href="syllabus/'+sf+'" title="Télécharger le syllabus de '+esc(n)+'">Syllabus : '+esc(sf)+'</a></div>' : "";
+    const syl= sf ? '<div class="syllinks"><a class="syl" href="syllabus/'+sf.replace(/\.docx$/,".html")+'" target="_blank" rel="noopener" title="Ouvrir le syllabus de '+esc(n)+' dans un nouvel onglet">Syllabus : '+esc(sf.replace(/\.docx$/,".html"))+'</a></div>' : "";
     const dates=[...new Set(list.map(x=>x.j+" "+x.d))].join(" · ");
     return '<div class="icard"><div class="iname">'+esc(n)+'</div>'+
       '<div class="irole">'+esc(ROLES[n]||"")+'</div>'+
@@ -461,34 +458,17 @@ function vueModules(){
   }).join("");
 }
 
-function sylBody(f){
-  const d=(typeof SYLL_FULL!=="undefined"?SYLL_FULL:{})[f];
-  if(!d) return "";
-  let h="";
-  (d.cartouche||[]).forEach(c=>{h+='<p class="sylcart">'+esc(c)+'</p>';});
-  (d.sections||[]).forEach(s=>{
-    if(s.h) h+='<h4>'+esc(s.h)+'</h4>';
-    let ul=false;
-    (s.paras||[]).forEach(p=>{
-      if(p.indexOf("• ")===0){ if(!ul){h+='<ul>';ul=true;} h+='<li>'+esc(p.slice(2))+'</li>'; }
-      else { if(ul){h+='</ul>';ul=false;} h+='<p>'+((p.indexOf("**")===0&&p.lastIndexOf("**")===p.length-2)?'<b>'+esc(p.slice(2,-2))+'</b>':esc(p))+'</p>'; }
-    });
-    if(ul) h+='</ul>';
-  });
-  return '<details class="sylbody"><summary>Afficher le contenu du syllabus</summary>'+h+'</details>';
-}
-
 function vueSyllabus(){
   function card(s){
     return '<div class="icard"><div class="iname">'+esc(s.mod)+'</div>'+
       '<div class="irole">'+esc(s.int)+'</div>'+
       '<div class="ihours">'+esc(s.cr)+' · '+(s.st==="todo"?'<span class="badge b-todo">À verrouiller</span>':'<span class="badge b-ok">Confirmé</span>')+'</div>'+
       '<div class="item"><span class="when">'+esc(s.f)+'</span></div>'+
-      '<a class="dl" href="syllabus/'+s.f+'">Télécharger le syllabus (.docx)</a>'+
-      sylBody(s.f)+'</div>';
+      '<a class="dl" href="syllabus/'+s.f+'" download>Télécharger le syllabus (.docx)</a>'+
+      '<a class="dl" href="syllabus/'+s.f.replace(/\.docx$/,".html")+'" target="_blank" rel="noopener">Ouvrir le syllabus (nouvel onglet)</a></div>';
   }
-  return '<h2 class="session">Syllabus des intervenants <small>— 20 fichiers au format du template Dauphine, dossier <code>syllabus/</code></small></h2>'+
-    '<p class="meta" style="margin:4px 0 14px">Le contenu de chaque syllabus est affiché directement dans cette page (dépliez « Afficher le contenu du syllabus ») et chaque fichier .docx reste téléchargeable. Structure du template : cartouche INTITULÉ / INTERVENANT(S), logo conservé, 8 sections. Photos en placeholder « [à insérer] » ; validation du contenu par chaque intervenant avant le 15/01/2027.</p>'+
+  return '<h2 class="session">Syllabus des intervenants <small>— '+SYLL.length+' fichiers au format du template Dauphine, dossier <code>syllabus/</code></small></h2>'+
+    '<p class="meta" style="margin:4px 0 14px">Chaque syllabus dispose d’une page dédiée, ouverte dans un nouvel onglet du navigateur ; le fichier .docx reste téléchargeable. Structure du template : cartouche INTITULÉ / INTERVENANT(S), logo conservé, 8 sections. Photos en placeholder « [à insérer] » ; validation du contenu par chaque intervenant avant le 15/01/2027.</p>'+
     '<div class="grid">'+SYLL.map(card).join("")+'</div>';
 }
 

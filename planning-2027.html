@@ -69,6 +69,14 @@ details li{margin-bottom:3px}
 .msec h3{color:var(--dauphine);font-size:1.12rem;font-weight:700;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .msec .tot{font-size:.78rem;color:var(--muted);margin:2px 0 10px}
 .empty{padding:40px;text-align:center;color:var(--muted)}
+.ifilter{display:flex;align-items:center;gap:8px;margin:0 0 14px;font-size:.88rem;color:var(--muted)}
+.ifilter select{border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-size:.85rem;background:#fff;font-family:var(--font-body);color:var(--txt)}
+.stsel{font-size:.68rem;border-radius:10px;padding:2px 6px;font-weight:600;border:1px solid var(--line);background:#fff;cursor:pointer;font-family:var(--font-body)}
+.stsel.st-ok{background:var(--dauphine-tint);color:var(--dauphine-dark);border-color:var(--dauphine-tint)}
+.stsel.st-todo{background:var(--todobg);color:var(--todo)}
+.slink{color:var(--dauphine);font-weight:700;text-decoration:none}
+.slink:hover{text-decoration:underline}
+.time .slink{color:#fff}
 .syllinks{margin-top:7px;display:flex;flex-wrap:wrap;gap:6px}
 .syl{font-size:.72rem;border:1px solid var(--dauphine);border-radius:10px;padding:2px 9px;color:var(--dauphine);text-decoration:none;background:var(--dauphine-tint);font-weight:600}
 .syl:hover{background:var(--dauphine);border-color:var(--dauphine);color:#fff}
@@ -267,6 +275,10 @@ const D = [
  n:"ÉCART NON RÉSOLU : harmoniser la pondération (planning vs note de cadrage du 03/10) et le nombre de modules avant l'ouverture du 04/02."}
 ];
 
+// statuts modifiés depuis l'interface (CRUD), persistés localement
+const STOV=(()=>{try{return JSON.parse(localStorage.getItem("planning-stov")||"{}")}catch(e){return{}}})();
+D.forEach(x=>{ if(STOV[x.id]) x.st=STOV[x.id]; });
+
 const SESSIONS = {
  1:{t:"Session 1 — 4 et 5 février 2027", st:"Le corpus réglementaire numérique et la procédure unique"},
  2:{t:"Session 2 — 25 et 26 février 2027", st:"Données et IA : gouvernance, RGPD et NIS 2"},
@@ -351,7 +363,7 @@ function sylLinks(x){
   x.i.forEach(n=>{const f=SYL_BY_INT[n]; if(f && !seen[f]){seen[f]=1; out.push('<a class="syl" href="syllabus/'+f.replace(/\.docx$/,".html")+'" target="_blank" rel="noopener" title="Ouvrir le syllabus de '+esc(n)+' dans un nouvel onglet">Syllabus</a>');}});
   return out.length?'<div class="syllinks">'+out.join(" ")+'</div>':"";
 }
-let tab="programme", q="";
+let tab="programme", q="", intFilter="ok";
 
 const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const fmt = h => (Number.isInteger(h)?h:h.toFixed(2)).toString().replace(".",",");
@@ -361,9 +373,10 @@ function filtered(){
   return D.filter(x=>(x.t+" "+x.mod+" "+x.theme+" "+x.i.join(" ")+" "+x.c.join(" ")+" "+x.j+" "+x.d).toLowerCase().includes(s));
 }
 function stBadge(x){
-  if(x.st==="todo") return '<span class="badge b-todo">À verrouiller</span>';
-  if(x.nouveau) return '<span class="badge b-new">Nouveau</span>';
-  return '<span class="badge b-ok">Confirmé</span>';
+  const sel='<select class="stsel '+(x.st==="todo"?"st-todo":"st-ok")+'" data-id="'+x.id+'" title="Modifier le statut du créneau">'+
+    '<option value="ok"'+(x.st==="ok"?" selected":"")+'>Confirmé</option>'+
+    '<option value="todo"'+(x.st==="todo"?" selected":"")+'>À verrouiller</option></select>';
+  return sel+(x.nouveau?' <span class="badge b-new">Nouveau</span>':"");
 }
 function evBadge(x){
   if(x.mod==="Évaluation" && x.h>=3) return '<span class="badge b-ev">Examen final</span>';
@@ -398,7 +411,7 @@ function vueProgramme(){
   if(!data.length) return '<div class="empty">Aucun créneau ne correspond à la recherche.</div>';
   let out="", lastS=null, lastDay=null;
   data.forEach(x=>{
-    if(x.s!==lastS){ out+='<h2 class="session">'+SESSIONS[x.s].t+' <small>— '+SESSIONS[x.s].st+'</small></h2>'; lastS=x.s; lastDay=null; }
+    if(x.s!==lastS){ out+='<h2 class="session" id="session-'+x.s+'">'+SESSIONS[x.s].t+' <small>— '+SESSIONS[x.s].st+'</small></h2>'; lastS=x.s; lastDay=null; }
     if(x.j!==lastDay){ out+='<div class="day">'+x.j+' '+x.d+'</div>'; lastDay=x.j; }
     out+='<div class="card"><div class="top">'+
       '<span class="time">'+x.de+' – '+x.a+'</span>'+
@@ -417,8 +430,17 @@ function vueIntervenants(){
   if(!data.length) return '<div class="empty">Aucun créneau ne correspond à la recherche.</div>';
   const map={};
   data.forEach(x=>x.i.forEach(n=>{ (map[n]=map[n]||[]).push(x); }));
-  const names=Object.keys(map).sort((a,b)=>(map[a][0].st==="todo"?1:0)-(map[b][0].st==="todo"?1:0)||a.localeCompare(b,"fr"));
-  return '<div class="grid">'+names.map(n=>{
+  const names=Object.keys(map).filter(n=>{
+    if(intFilter==="all") return true;
+    const todo=map[n].some(x=>x.st==="todo");
+    return intFilter==="todo" ? todo : !todo;
+  }).sort((a,b)=>(map[a][0].st==="todo"?1:0)-(map[b][0].st==="todo"?1:0)||a.localeCompare(b,"fr"));
+  const fsel='<div class="ifilter"><label for="intStatut">Statut :</label><select id="intStatut">'+
+    '<option value="all"'+(intFilter==="all"?" selected":"")+'>Tous les statuts</option>'+
+    '<option value="ok"'+(intFilter==="ok"?" selected":"")+'>Confirmé</option>'+
+    '<option value="todo"'+(intFilter==="todo"?" selected":"")+'>À verrouiller</option>'+
+    '</select></div>';
+  return fsel+'<div class="grid">'+names.map(n=>{
     const list=map[n];
     const tot=list.reduce((a,x)=>a+x.h,0)/ (list[0].i.length||1);
     const todo=list.some(x=>x.st==="todo");
@@ -431,7 +453,7 @@ function vueIntervenants(){
       (todo?'<span class="badge b-todo">À verrouiller</span>':'<span class="badge b-ok">Confirmé</span>')+'</div>'+
       '<div class="ihours"><b>Dates d’intervention :</b> '+esc(dates)+'</div>'+
       syl+
-      list.map(x=>'<div class="item"><span class="when">S'+x.s+' · '+x.j+' '+x.d+' · '+x.de+'–'+x.a+'</span><br>'+esc(x.t)+'</div>').join("")+
+      list.map(x=>'<div class="item"><span class="when"><a class="slink" href="#session-'+x.s+'" data-s="'+x.s+'" title="Voir la session '+x.s+' dans la vue programme">S'+x.s+'</a> · '+x.j+' '+x.d+' · '+x.de+'–'+x.a+'</span><br>'+esc(x.t)+'</div>').join("")+
       '</div>';
   }).join("")+'</div>';
 }
@@ -449,7 +471,7 @@ function vueModules(){
     return '<div class="msec"><h3><span class="mod" style="background:'+col+'1a;color:'+col+'">'+esc(m)+'</span> '+fmt(tot)+' h</h3>'+
       '<div class="tot">'+list.length+' créneau'+(list.length>1?"x":"")+' · thématique : '+esc(themes)+'</div>'+
       list.map(x=>'<div class="card"><div class="top">'+
-        '<span class="time">S'+x.s+' · '+x.de+'–'+x.a+'</span>'+
+        '<span class="time"><a class="slink inv" href="#session-'+x.s+'" data-s="'+x.s+'" title="Voir la session '+x.s+' dans la vue programme">S'+x.s+'</a> · '+x.de+'–'+x.a+'</span>'+
         '<span class="duree">'+x.j+' '+x.d+' · '+fmt(x.h)+' h</span>'+
         '<span class="title">'+esc(x.t)+'</span>'+
         stBadge(x)+' '+evBadge(x)+
@@ -481,7 +503,39 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{
   b.classList.add("active"); tab=b.dataset.tab; render();
 }));
 document.getElementById("q").addEventListener("input",e=>{q=e.target.value.trim();render();});
-stats(); render();
+
+// délégation : changement de statut (CRUD) et filtre de statut de la vue intervenant
+document.getElementById("view").addEventListener("change",e=>{
+  const st=e.target.closest("select.stsel");
+  if(st){
+    const id=+st.getAttribute("data-id");
+    const x=D.find(d=>d.id===id);
+    if(x){ x.st=st.value; STOV[id]=st.value; try{localStorage.setItem("planning-stov",JSON.stringify(STOV));}catch(err){} stats(); render(); }
+    return;
+  }
+  if(e.target.id==="intStatut"){ intFilter=e.target.value; render(); }
+});
+
+// délégation : clic sur un badge de session (S1, S2…) → vue programme ancrée sur la session
+document.getElementById("view").addEventListener("click",e=>{
+  const a=e.target.closest("a.slink"); if(!a) return;
+  e.preventDefault();
+  document.querySelectorAll(".tab").forEach(b=>{ if(b.dataset.tab) b.classList.toggle("active", b.dataset.tab==="programme"); });
+  tab="programme"; render();
+  const el=document.getElementById("session-"+a.getAttribute("data-s"));
+  if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+});
+function applyHash(){
+  const m=/^#session-(\d+)$/.exec(location.hash||"");
+  if(!m) return;
+  document.querySelectorAll(".tab").forEach(b=>{ if(b.dataset.tab) b.classList.toggle("active", b.dataset.tab==="programme"); });
+  tab="programme"; render();
+  const el=document.getElementById("session-"+m[1]);
+  if(el) setTimeout(()=>el.scrollIntoView(),50);
+}
+window.addEventListener("hashchange",applyHash);
+
+stats(); render(); applyHash();
 </script>
 </body>
 </html>

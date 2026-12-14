@@ -90,6 +90,8 @@ document.getElementById("btnValidate").addEventListener("click", function () {
   var ts = nowTs();
   var html = editor.innerHTML;
   try { localStorage.setItem(KEY, JSON.stringify({ ts: ts, html: html })); } catch (e) {}
+  /* méta partagée : le planning affiche un badge « Syllabus modifié » et se met à jour en direct */
+  try { var M = JSON.parse(localStorage.getItem("syl-meta-v1") || "{}"); M[BASE] = { ts: ts }; localStorage.setItem("syl-meta-v1", JSON.stringify(M)); } catch (e) {}
   var v = loadVersions();
   v.push({ ts: ts, html: html });
   saveVersions(v);

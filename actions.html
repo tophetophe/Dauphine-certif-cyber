@@ -152,8 +152,8 @@ footer{max-width:1100px;margin:0 auto;padding:14px 20px 40px;font-size:.75rem;co
     </div>
     <div class="fgrid">
       <div class="frow">
-        <label for="fResp">Responsable *</label>
-        <input id="fResp" type="text" required maxlength="100" list="respList" placeholder="Nom ou équipe">
+        <label for="fRespM">Responsable *</label>
+        <input id="fRespM" type="text" required maxlength="100" list="respList" placeholder="Nom ou équipe">
         <datalist id="respList"></datalist>
       </div>
       <div class="frow">
@@ -171,8 +171,8 @@ footer{max-width:1100px;margin:0 auto;padding:14px 20px 40px;font-size:.75rem;co
         </select>
       </div>
       <div class="frow">
-        <label for="fStatut">Statut</label>
-        <select id="fStatut">
+        <label for="fStatutM">Statut</label>
+        <select id="fStatutM">
           <option value="a-faire" selected>À faire</option>
           <option value="en-cours">En cours</option>
           <option value="terminee">Terminée</option>
@@ -329,10 +329,10 @@ function openModal(a){
   el("fId").value = a ? a.id : "";
   el("fTitre").value = a ? a.titre : "";
   el("fDesc").value = a ? (a.desc||"") : "";
-  el("fResp").value = a ? (a.resp||"") : "";
+  el("fRespM").value = a ? (a.resp||"") : "";
   el("fDate").value = a ? (a.date||"") : "";
   el("fPrio").value = a ? (a.prio||"moyenne") : "moyenne";
-  el("fStatut").value = a ? (a.statut||"a-faire") : "a-faire";
+  el("fStatutM").value = a ? (a.statut||"a-faire") : "a-faire";
   el("overlay").classList.add("open");
   el("fTitre").focus();
 }
@@ -349,10 +349,10 @@ el("form").addEventListener("submit",function(e){
     id: el("fId").value || ("a"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)),
     titre: el("fTitre").value.trim(),
     desc: el("fDesc").value.trim(),
-    resp: el("fResp").value.trim(),
+    resp: el("fRespM").value.trim(),
     date: el("fDate").value,
     prio: el("fPrio").value,
-    statut: el("fStatut").value
+    statut: el("fStatutM").value
   };
   if(!rec.titre || !rec.resp || !rec.date){ toast("Intitulé, responsable et date butoir sont obligatoires."); return; }
   if(editing){

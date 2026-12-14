@@ -346,6 +346,7 @@ const SYL_BY_INT={
  "Cybermalveillance.fr (à contacter)":"20-cybermalveillance-SOLLCTATION.docx"
 };
 function sylLinks(x){
+  if(x.mod==="Ouverture") return ""; // l'ouverture du certificat n'a pas de syllabus dédié
   const seen={}, out=[];
   x.i.forEach(n=>{const f=SYL_BY_INT[n]; if(f && !seen[f]){seen[f]=1; out.push('<a class="syl" href="syllabus/'+f.replace(/\.docx$/,".html")+'" target="_blank" rel="noopener" title="Ouvrir le syllabus de '+esc(n)+' dans un nouvel onglet">Syllabus</a>');}});
   return out.length?'<div class="syllinks">'+out.join(" ")+'</div>':"";
@@ -370,7 +371,7 @@ function evBadge(x){
   return "";
 }
 function note(x){ return x.n ? '<div class="note'+(x.nouveau?" new":"")+'"><b>'+(x.nouveau?"Créneau nouveau — ":"")+'Gap analysis :</b> '+esc(x.n)+'</div>' : ""; }
-function content(x){ return x.c && x.c.length ? '<details><summary>Contenu détaillé</summary><ul>'+x.c.map(b=>"<li>"+esc(b)+"</li>").join("")+'</ul></details>' : ""; }
+function content(x, open){ return x.c && x.c.length ? '<details'+(open?' open':'')+'><summary>Contenu détaillé</summary><ul>'+x.c.map(b=>"<li>"+esc(b)+"</li>").join("")+'</ul></details>' : ""; }
 
 function stats(){
   const total = D.reduce((a,x)=>a+x.h,0);
@@ -406,7 +407,7 @@ function vueProgramme(){
       '<span class="title">'+esc(x.t)+'</span>'+
       stBadge(x)+' '+evBadge(x)+
       '</div><div class="meta"><b>Intervenant(s) :</b> '+x.i.map(esc).join(" · ")+'</div>'+sylLinks(x)+
-      content(x)+'</div>';
+      content(x,true)+'</div>';
   });
   return out;
 }

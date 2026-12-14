@@ -58,6 +58,7 @@ details ul{margin:8px 0 4px 18px;font-size:.85rem}
 details li{margin-bottom:3px}
 .note{margin-top:8px;font-size:.8rem;background:var(--dauphine-tint);border-left:3px solid var(--dauphine);padding:7px 10px;border-radius:0 6px 6px 0;color:var(--dauphine-dark)}
 .note.new{background:var(--dauphine);border-left-color:var(--dauphine-dark);color:#fff}
+.gapli{list-style:none;margin-left:-18px;background:var(--dauphine-tint);border-left:3px solid var(--dauphine);padding:6px 9px;border-radius:0 6px 6px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
 .icard{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;box-shadow:0 1px 2px rgba(11,15,30,.05)}
 .icard .iname{font-weight:700;font-size:1.05rem;color:var(--dauphine)}
@@ -384,7 +385,12 @@ function evBadge(x){
   return "";
 }
 function note(x){ return x.n ? '<div class="note'+(x.nouveau?" new":"")+'"><b>'+(x.nouveau?"Créneau nouveau — ":"")+'Gap analysis :</b> '+esc(x.n)+'</div>' : ""; }
-function content(x, open){ return x.c && x.c.length ? '<details'+(open?' open':'')+'><summary>Contenu détaillé</summary><ul>'+x.c.map(b=>"<li>"+esc(b)+"</li>").join("")+'</ul></details>' : ""; }
+function content(x, open, withNote){
+  let items=(x.c||[]).map(b=>"<li>"+esc(b)+"</li>").join("");
+  if(withNote && x.n) items+='<li class="gapli"><b>Gap analysis :</b> '+esc(x.n)+'</li>';
+  if(!items) return "";
+  return '<details'+(open?' open':'')+'><summary>Contenu détaillé</summary><ul>'+items+'</ul></details>';
+}
 
 function stats(){
   const total = D.reduce((a,x)=>a+x.h,0);
@@ -476,7 +482,7 @@ function vueModules(){
         '<span class="title">'+esc(x.t)+'</span>'+
         stBadge(x)+' '+evBadge(x)+
         '</div><div class="meta"><b>Intervenant(s) :</b> '+x.i.map(esc).join(" · ")+'</div>'+sylLinks(x)+
-        content(x)+note(x)+'</div>').join("")+
+        content(x,true,true)+'</div>').join("")+
       '</div>';
   }).join("");
 }

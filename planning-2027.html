@@ -56,18 +56,7 @@ details{margin-top:9px}
 details summary{cursor:pointer;font-size:.82rem;color:var(--dauphine);font-weight:600;user-select:none}
 details ul{margin:8px 0 4px 18px;font-size:.85rem}
 details li{margin-bottom:3px}
-.note{margin-top:8px;font-size:.8rem;background:var(--dauphine-tint);border-left:3px solid var(--dauphine);padding:7px 10px;border-radius:0 6px 6px 0;color:var(--dauphine-dark)}
-.note.new{background:var(--dauphine);border-left-color:var(--dauphine-dark);color:#fff}
-.gapli{list-style:none;margin-left:-18px;background:var(--dauphine-tint);border-left:3px solid var(--dauphine);padding:6px 9px;border-radius:0 6px 6px 0}
-.gapbtn{font-size:.68rem;border:1px solid var(--dauphine-tint);background:var(--dauphine-tint);color:var(--dauphine-dark);border-radius:10px;padding:2px 8px;cursor:pointer;font-family:var(--font-body);font-weight:600}
-.gapbtn:hover{background:var(--dauphine);color:#fff;border-color:var(--dauphine)}
-.gapedit-box{margin-top:8px;background:#fff;border:1px solid var(--dauphine);border-radius:6px;padding:10px 12px}
-.gapedit-box label{display:block;font-size:.8rem;color:var(--dauphine-dark);margin-bottom:6px}
-.gapedit-box textarea{width:100%;box-sizing:border-box;font-family:var(--font-body);font-size:.85rem;padding:7px 9px;border:1px solid var(--line);border-radius:4px;resize:vertical}
-.gapedit-box .row{margin-top:7px;display:flex;gap:8px}
-.gapedit-box button{font-size:.78rem;border-radius:4px;padding:5px 12px;cursor:pointer;font-family:var(--font-body);font-weight:600;border:1px solid var(--dauphine)}
-.btn-save-gap{background:var(--dauphine);color:#fff}
-.btn-cancel-gap{background:#fff;color:var(--dauphine-dark)}
+.intsel{font-size:.78rem;border:1px solid var(--line);border-radius:4px;padding:3px 6px;background:#fff;font-family:var(--font-body);color:var(--txt);max-width:44%;cursor:pointer}
 .b-sylmod{background:#fdf3e0;color:#8a5a00;border:1px solid #ecd9ae}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
 .icard{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px;box-shadow:0 1px 2px rgba(11,15,30,.05)}
@@ -410,7 +399,16 @@ function evBadge(x){
   if(x.mod==="Évaluation") return '<span class="badge b-ev">QCM</span>';
   return "";
 }
-function gapBtn(x){ return '<button type="button" class="gapbtn" data-id="'+x.id+'" title="Éditer la proposition de gap analysis de ce créneau (reprise automatiquement dans les autres vues et dans les pages syllabus)">'+(x.n?"Modifier la gap analysis":"Ajouter une gap analysis")+'</button>'; }
+function allInts(){ const s=new Set(); D.forEach(x=>(x.i||[]).forEach(n=>s.add(n))); return [...s].sort((a,b)=>a.localeCompare(b,"fr")); }
+function intEditor(x){
+  const all=allInts();
+  function sel(cur,slot){
+    let o='<option value="">— aucun —</option>';
+    all.forEach(n=>{ o+='<option value="'+esc(n)+'"'+(n===cur?' selected':'')+'>'+esc(n)+'</option>'; });
+    return '<select class="intsel" data-id="'+x.id+'" data-slot="'+slot+'" title="Sélectionner 1 ou 2 intervenants du créneau">'+o+'</select>';
+  }
+  return sel((x.i||[])[0]||"",0)+' '+sel((x.i||[])[1]||"",1);
+}
 function sylMeta(){ try{ return JSON.parse(localStorage.getItem(LSMETA)||"{}"); }catch(e){ return {}; } }
 function metaBadge(f){
   const b=String(f||"").replace(/\.docx$/,""), e=sylMeta()[b];
@@ -418,10 +416,8 @@ function metaBadge(f){
   const t=String(e.ts);
   return ' <span class="badge b-sylmod" title="Dernière validation enregistrée dans la page d\u2019édition du syllabus le '+esc(t)+'">Syllabus modifié le '+esc(t.slice(6,8)+"/"+t.slice(4,6)+"/"+t.slice(0,4)+" à "+t.slice(8,10)+"h"+t.slice(10,12))+'</span>';
 }
-function note(x){ return x.n ? '<div class="note'+(x.nouveau?" new":"")+'"><b>'+(x.nouveau?"Créneau nouveau — ":"")+'Gap analysis :</b> '+esc(x.n)+'</div>' : ""; }
-function content(x, open, withNote){
+function content(x, open){
   let items=(x.c||[]).map(b=>"<li>"+esc(b)+"</li>").join("");
-  if(withNote && x.n) items+='<li class="gapli"><b>Gap analysis :</b> '+esc(x.n)+'</li>';
   if(!items) return "";
   return '<details'+(open?' open':'')+'><summary>Contenu détaillé</summary><ul>'+items+'</ul></details>';
 }
@@ -459,8 +455,8 @@ function vueProgramme(){
       '<span class="mod" style="background:'+(x.col||"#888")+'1a;color:'+(x.col||"#888")+'">'+esc(x.mod)+'</span>'+
       '<span class="title">'+esc(x.t)+'</span>'+
       stBadge(x)+' '+evBadge(x)+
-      '</div><div class="meta"><b>Intervenant(s) :</b> '+x.i.map(esc).join(" · ")+' '+gapBtn(x)+'</div>'+sylLinks(x)+
-      note(x)+content(x,true)+'</div>';
+      '</div><div class="meta"><b>Intervenant(s) :</b> '+intEditor(x)+'</div>'+sylLinks(x)+
+      content(x,true)+'</div>';
   });
   return out;
 }
@@ -515,8 +511,8 @@ function vueModules(){
         '<span class="duree">'+x.j+' '+x.d+' · '+fmt(x.h)+' h</span>'+
         '<span class="title">'+esc(x.t)+'</span>'+
         stBadge(x)+' '+evBadge(x)+
-        '</div><div class="meta"><b>Intervenant(s) :</b> '+x.i.map(esc).join(" · ")+' '+gapBtn(x)+'</div>'+sylLinks(x)+
-        content(x,true,true)+'</div>').join("")+
+        '</div><div class="meta"><b>Intervenant(s) :</b> '+x.i.map(esc).join(" · ")+'</div>'+sylLinks(x)+
+        content(x,true)+'</div>').join("")+
       '</div>';
   }).join("");
 }
@@ -553,6 +549,22 @@ document.getElementById("view").addEventListener("change",e=>{
     if(x){ x.st=st.value; STOV[id]=st.value; try{localStorage.setItem("planning-stov",JSON.stringify(STOV));}catch(err){} saveLS(); stats(); render(); }
     return;
   }
+  const isel=e.target.closest("select.intsel");
+  if(isel){
+    const id=+isel.getAttribute("data-id");
+    const x=D.find(d=>d.id===id);
+    if(x){
+      const card=isel.closest(".card");
+      const s0=(card.querySelector('select.intsel[data-slot="0"]')||{}).value||"";
+      const s1=(card.querySelector('select.intsel[data-slot="1"]')||{}).value||"";
+      const ni=[];
+      if(s0) ni.push(s0);
+      if(s1 && s1!==s0) ni.push(s1);
+      if(!ni.length && (s0||s1)) ni.push(s0||s1);
+      if(ni.length){ x.i=ni; saveLS(); stats(); render(); } // 1 ou 2 intervenants, persisté et répercuté partout
+    }
+    return;
+  }
   if(e.target.id==="intStatut"){ intFilter=e.target.value; render(); }
 });
 
@@ -566,42 +578,8 @@ document.getElementById("view").addEventListener("click",e=>{
   if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
 });
 
-// délégation : édition de la gap analysis (note du créneau) — persistée dans localStorage
-// et ré répercutée automatiquement dans toutes les vues et dans les pages syllabus des autres onglets
-document.getElementById("view").addEventListener("click",e=>{
-  const gb=e.target.closest(".gapbtn");
-  if(gb){
-    const id=+gb.getAttribute("data-id");
-    const x=D.find(d=>d.id===id); if(!x) return;
-    const card=gb.closest(".card");
-    if(card){
-      const old=card.querySelector(".gapedit-box");
-      if(old){ old.remove(); return; }
-      const box=document.createElement("div");
-      box.className="gapedit-box";
-      box.innerHTML='<label><b>Gap analysis du créneau n°'+id+' — '+esc(x.j+" "+x.d+" "+x.de+"–"+x.a)+' :</b></label>'+
-        '<textarea rows="4">'+esc(x.n||"")+'</textarea>'+
-        '<div class="row"><button type="button" class="btn-save-gap" data-id="'+id+'">Enregistrer</button>'+
-        '<button type="button" class="btn-cancel-gap">Annuler</button></div>';
-      const noteEl=card.querySelector(".note");
-      if(noteEl) noteEl.after(box); else { const meta=card.querySelector(".meta"); if(meta) meta.after(box); else card.appendChild(box); }
-      const ta=box.querySelector("textarea");
-      ta.focus(); ta.setSelectionRange(ta.value.length,ta.value.length);
-    }
-    return;
-  }
-  const sv=e.target.closest(".btn-save-gap");
-  if(sv){
-    const id=+sv.getAttribute("data-id");
-    const x=D.find(d=>d.id===id); if(!x) return;
-    const box=sv.closest(".gapedit-box");
-    const val=box.querySelector("textarea").value.replace(/\s+$/,"");
-    if(val) x.n=val; else delete x.n;
-    saveLS(); stats(); render();
-    return;
-  }
-  if(e.target.closest(".btn-cancel-gap")){ render(); }
-});
+// (la gap analysis n'est plus affichée ni éditée dans les vues programme/modules :
+//  elle reste publiée dans localStorage et affichée dynamiquement dans les pages syllabus)
 function applyHash(){
   const m=/^#session-(\d+)$/.exec(location.hash||"");
   if(!m) return;
@@ -618,6 +596,11 @@ window.addEventListener("storage",e=>{
   if(e.key===LSDATA || e.key==="planning-stov"){ loadLS(); applyStOverride(); stats(); render(); }
   else if(e.key===LSMETA){ render(); }
 });
+
+// publie le référentiel syllabus (module/intervenant → fichier) pour les pages syllabus
+const LSSYL="planning-syllabus-v1";
+function saveSylLS(){ try{ localStorage.setItem(LSSYL, JSON.stringify({syll:SYLL, byInt:SYL_BY_INT})); }catch(e){} }
+saveSylLS();
 
 stats(); render(); applyHash();
 </script>

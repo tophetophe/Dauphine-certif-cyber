@@ -8,9 +8,28 @@
 "use strict";
 
 var LS = "planning-data-v1";
+var LSSYL = "planning-syllabus-v1";
 var cfg = window.SYL_PAGE || {};
 var MODS = Array.isArray(cfg.mods) ? cfg.mods : (cfg.mod ? [cfg.mod] : []);
 var INTS = Array.isArray(cfg.ints) ? cfg.ints : (cfg.int ? [cfg.int] : []);
+
+/* périmètre de la page : lu dans le référentiel publié par le planning
+   (mis à jour si un intervenant est réaffecté à un créneau), sinon repli sur
+   les valeurs embarquées dans la page */
+function pageScope() {
+  try {
+    var raw = localStorage.getItem(LSSYL);
+    if (raw) {
+      var o = JSON.parse(raw);
+      if (o && Array.isArray(o.syll) && o.byInt && cfg.f) {
+        var mods = o.syll.filter(function (s) { return s.f === cfg.f; }).map(function (s) { return s.mod; });
+        var ints = Object.keys(o.byInt).filter(function (k) { return o.byInt[k] === cfg.f; });
+        if (mods.length || ints.length) return { mods: mods, ints: ints };
+      }
+    }
+  } catch (e) {}
+  return { mods: MODS, ints: INTS };
+}
 
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
@@ -21,10 +40,10 @@ function loadD() {
   } catch (e) { return null; }
 }
 
-function modMatch(xmod) {
+function modMatch(xmod, mods) {
   /* le nom de module du planning peut être une forme courte du libellé du syllabus :
      on compare la partie précédant « ( » pour tolérer les variantes */
-  return MODS.some(function (mm) {
+  return mods.some(function (mm) {
     if (xmod === mm) return true;
     var a = String(xmod).split(" (")[0].trim();
     var b = String(mm).split(" (")[0].trim();
@@ -33,10 +52,11 @@ function modMatch(xmod) {
 }
 
 function gapsFor(D) {
+  var sc = pageScope();
   return D.filter(function (x) {
     if (!x || !x.n || x.mod === "Ouverture") return false;
-    if (modMatch(x.mod)) return true;
-    var hit = (x.i || []).some(function (n) { return INTS.indexOf(n) !== -1; });
+    if (modMatch(x.mod, sc.mods)) return true;
+    var hit = (x.i || []).some(function (n) { return sc.ints.indexOf(n) !== -1; });
     return hit;
   });
 }
@@ -62,7 +82,7 @@ function render() {
 }
 
 window.addEventListener("storage", function (e) {
-  if (e.key === LS) render();
+  if (e.key === LS || e.key === LSSYL) render();
 });
 
 if (document.readyState === "loading") {

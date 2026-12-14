@@ -64,6 +64,13 @@ details li{margin-bottom:3px}
 .syl:hover{background:var(--newbg);border-color:var(--new);color:var(--new)}
 .dl{display:inline-block;margin-top:10px;font-size:.8rem;background:var(--navy);color:#fff;border-radius:6px;padding:5px 12px;text-decoration:none}
 .dl:hover{background:var(--navy2)}
+.sylbody{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.sylbody summary{cursor:pointer;font-size:.82rem;color:var(--navy2);font-weight:600;user-select:none}
+.sylbody h4{font-size:.85rem;color:var(--navy);margin:10px 0 4px}
+.sylbody p{font-size:.82rem;margin-bottom:4px}
+.sylbody ul{margin:4px 0 6px 16px;font-size:.82rem}
+.sylbody li{margin-bottom:3px}
+.sylcart{font-size:.8rem;font-weight:600;background:#eef2fa;border-left:3px solid var(--navy2);padding:6px 9px;border-radius:0 6px 6px 0;margin-bottom:4px}
 footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;font-size:.75rem;color:var(--muted)}
 @media(max-width:700px){header,nav{padding-left:16px;padding-right:16px} .searchwrap{width:100%;margin:8px 0} .searchwrap input{width:100%}}
 </style>
@@ -90,6 +97,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;font-size:.75rem;color
 
 <footer>Planning V2 issu de la gap analysis de décembre 2026. Créneaux « Nouveau » : rééquilibrage IA/cyber demandé (IA ≈ 10,5 h). Les statuts reflètent la situation des intervenants à la MAJ de décembre 2026 ; à réactualiser au fil des confirmations.</footer>
 
+<script src="syllabus-data.js"></script>
 <script>
 "use strict";
 const D = [
@@ -437,16 +445,34 @@ function vueModules(){
   }).join("");
 }
 
+function sylBody(f){
+  const d=(typeof SYLL_FULL!=="undefined"?SYLL_FULL:{})[f];
+  if(!d) return "";
+  let h="";
+  (d.cartouche||[]).forEach(c=>{h+='<p class="sylcart">'+esc(c)+'</p>';});
+  (d.sections||[]).forEach(s=>{
+    if(s.h) h+='<h4>'+esc(s.h)+'</h4>';
+    let ul=false;
+    (s.paras||[]).forEach(p=>{
+      if(p.indexOf("• ")===0){ if(!ul){h+='<ul>';ul=true;} h+='<li>'+esc(p.slice(2))+'</li>'; }
+      else { if(ul){h+='</ul>';ul=false;} h+='<p>'+((p.indexOf("**")===0&&p.lastIndexOf("**")===p.length-2)?'<b>'+esc(p.slice(2,-2))+'</b>':esc(p))+'</p>'; }
+    });
+    if(ul) h+='</ul>';
+  });
+  return '<details class="sylbody"><summary>Afficher le contenu du syllabus</summary>'+h+'</details>';
+}
+
 function vueSyllabus(){
   function card(s){
     return '<div class="icard"><div class="iname">'+esc(s.mod)+'</div>'+
       '<div class="irole">'+esc(s.int)+'</div>'+
       '<div class="ihours">'+esc(s.cr)+' · '+(s.st==="todo"?'<span class="badge b-todo">À verrouiller</span>':'<span class="badge b-ok">Confirmé</span>')+'</div>'+
       '<div class="item"><span class="when">'+esc(s.f)+'</span></div>'+
-      '<a class="dl" href="syllabus/'+s.f+'">Télécharger le syllabus (.docx)</a></div>';
+      '<a class="dl" href="syllabus/'+s.f+'">Télécharger le syllabus (.docx)</a>'+
+      sylBody(s.f)+'</div>';
   }
   return '<h2 class="session">Syllabus des intervenants <small>— 20 fichiers au format du template Dauphine, dossier <code>syllabus/</code></small></h2>'+
-    '<p class="meta" style="margin:4px 0 14px">Structure du template : cartouche INTITULÉ / INTERVENANT(S), logo conservé, 8 sections. Photos en placeholder « [à insérer] » ; validation du contenu par chaque intervenant avant le 15/01/2027.</p>'+
+    '<p class="meta" style="margin:4px 0 14px">Le contenu de chaque syllabus est affiché directement dans cette page (dépliez « Afficher le contenu du syllabus ») et chaque fichier .docx reste téléchargeable. Structure du template : cartouche INTITULÉ / INTERVENANT(S), logo conservé, 8 sections. Photos en placeholder « [à insérer] » ; validation du contenu par chaque intervenant avant le 15/01/2027.</p>'+
     '<div class="grid">'+SYLL.map(card).join("")+'</div>';
 }
 
